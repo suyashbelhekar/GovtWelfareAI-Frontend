@@ -1,0 +1,708 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MahaScheme AI — Maharashtra Government Welfare Portal</title>
+<meta name="description" content="Discover every Maharashtra government scheme you qualify for. AI-powered eligibility matching, document readiness, and benefits dashboard.">
+<meta name="theme-color" content="#4255ff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234255ff'/%3E%3Cpath d='M50 18L80 38v34H20V38z' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3Crect x='40' y='50' width='20' height='22' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     GLASSMORPHISM NAVBAR
+     ══════════════════════════════════════ -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#" data-tab="overview">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="brand-copy">
+        <strong id="brand-title">MahaScheme AI</strong>
+        <small id="brand-sub">महाराष्ट्र योजना सहायक</small>
+      </div>
+    </a>
+
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="nav-tab active" data-tab="overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span data-i="tabOverview">Overview</span>
+      </button>
+      <button class="nav-tab" data-tab="finder">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i="tabFinder">Scheme Finder</span>
+      </button>
+      <button class="nav-tab" data-tab="dashboard">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span data-i="tabDashboard">Benefits</span>
+      </button>
+      <button class="nav-tab" data-tab="documents">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span data-i="tabDocs">Documents</span>
+      </button>
+      <button class="nav-tab" data-tab="compare">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span data-i="tabCompare">Compare</span>
+      </button>
+      <button class="nav-tab" data-tab="chat">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-i="tabChat">AI Assistant</span>
+      </button>
+      <button class="nav-tab" data-tab="browse">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i="tabBrowse">Browse Schemes</span>
+      </button>
+    </nav>
+
+    <div class="nav-right">
+      <button class="lang-btn" id="lang-btn">मराठी</button>
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Loading...</span>
+      </div>
+      <div class="avatar" id="user-avatar" title="Profile">U</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     PAGE CONTENT
+     ══════════════════════════════════════ -->
+<main class="page-content">
+
+  <!-- ════════════════════════════
+       TAB 1 — OVERVIEW / LANDING
+       ════════════════════════════ -->
+  <div class="tab-view active" id="view-overview">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-shapes">
+        <div class="hero-shape"></div>
+        <div class="hero-shape"></div>
+        <div class="hero-shape"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Official Maharashtra Government Welfare Portal
+        </div>
+        <h1 class="hero-title" id="hero-title">
+          Discover &amp; Unlock Every<br><span>Government Scheme</span><br>You Qualify For
+        </h1>
+        <p class="hero-sub" id="hero-sub">AI-powered eligibility matching across 20 official Maharashtra welfare schemes — grounded in Government Resolutions, zero hallucination.</p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num"><span class="stat-num-anim" data-target="2109" data-suffix="">0</span></div>
+            <div class="stat-label" data-i="statDocs">GR Docs Indexed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span class="stat-num-anim" data-target="20" data-suffix="">0</span></div>
+            <div class="stat-label" data-i="statSchemes">Active Schemes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span class="stat-num-anim" data-target="100" data-suffix="%">0</span></div>
+            <div class="stat-label" data-i="statMatch">Deterministic Match</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">₹<span class="stat-num-anim" data-target="48000" data-suffix="">0</span></div>
+            <div class="stat-label" data-i="statBenefit">Max Annual Benefit</div>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="switchTab('finder')">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span data-i="heroCta1">Find My Schemes — 2 Min Check</span>
+          </button>
+          <button class="btn btn-secondary" style="border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.1)" onclick="switchTab('compare')">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-i="heroCta2">What-If Simulator</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <div class="trust-strip">
+      <div class="container">
+        <div class="trust-items">
+          <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Grounded in Official GRs</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Deterministic Rule Engine</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10"/></svg>English &amp; मराठी</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Free Web App</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/></svg>Direct Portal Links</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag" data-i="featureTag">Platform Features</div>
+          <h2 class="section-title" data-i="featureTitle">Everything You Need in One Place</h2>
+          <p class="section-sub" data-i="featureSub">From eligibility matching to document preparation — a complete welfare access platform.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card" onclick="switchTab('finder')">
+            <div class="feature-icon icon-iris">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 data-i="f1Title">Instant Eligibility Matcher</h3>
+            <p data-i="f1Desc">Deterministic rule engine checks all 20 schemes simultaneously. See your match score, matched conditions, and exact GR citations.</p>
+            <div class="feature-link"><span data-i="tryNow">Try Now</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          </div>
+          <div class="feature-card" onclick="switchTab('documents')">
+            <div class="feature-icon icon-emerald">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3 data-i="f2Title">Document Readiness Checker</h3>
+            <p data-i="f2Desc">See exactly which documents you have, which are missing, and get direct links to official Maha-E-Seva application forms.</p>
+            <div class="feature-link"><span data-i="checkDocs">Check Documents</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          </div>
+          <div class="feature-card" onclick="switchTab('compare')">
+            <div class="feature-icon icon-amber">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 data-i="f3Title">What-If Simulator</h3>
+            <p data-i="f3Desc">Interactively tweak income, age, category and see how eligibility changes in real time. Plan ahead for future scheme access.</p>
+            <div class="feature-link"><span data-i="simulate">Simulate</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          </div>
+          <div class="feature-card" onclick="switchTab('dashboard')">
+            <div class="feature-icon icon-violet">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3 data-i="f4Title">Personal Benefits Dashboard</h3>
+            <p data-i="f4Desc">Track your eligible schemes in a Kanban board. See total potential benefits, application status, and upcoming steps.</p>
+            <div class="feature-link"><span data-i="viewDash">View Dashboard</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 2 — SCHEME FINDER
+       ════════════════════════════ -->
+  <div class="tab-view" id="view-finder">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title" data-i="finderTitle">Scheme Eligibility Finder</h1>
+        <p class="page-sub" data-i="finderSub">Fill your profile once — instantly see all 20 schemes ranked by match score.</p>
+      </div>
+
+      <!-- Presets -->
+      <div class="preset-row">
+        <span class="preset-label" data-i="presetsLabel">Quick Presets:</span>
+        <button class="preset-chip" data-preset="woman">👩 Rural Woman, 28y</button>
+        <button class="preset-chip" data-preset="sc_farmer">🌾 SC Farmer, 38y</button>
+        <button class="preset-chip" data-preset="obc_student">🎓 OBC Student, 20y</button>
+        <button class="preset-chip" data-preset="senior">👴 Senior, 68y</button>
+        <button class="preset-chip" data-preset="st_housing">🏡 ST Family, 35y</button>
+      </div>
+
+      <!-- Form card -->
+      <div class="card" style="margin-bottom:24px">
+        <form id="profile-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" data-i="lblAge">Age (Years)</label>
+              <input type="number" id="inp-age" class="form-ctrl" placeholder="e.g. 28" min="1" max="110">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblGender">Gender</label>
+              <select id="inp-gender" class="form-ctrl">
+                <option value="">Select Gender</option>
+                <option value="Female">Female (स्त्री)</option>
+                <option value="Male">Male (पुरुष)</option>
+                <option value="Transgender">Transgender</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblCaste">Social Category</label>
+              <select id="inp-caste" class="form-ctrl">
+                <option value="General">General / Open</option>
+                <option value="EWS">EWS</option>
+                <option value="SEBC">SEBC</option>
+                <option value="OBC">OBC</option>
+                <option value="VJNT">VJNT / Nomadic</option>
+                <option value="SBC">SBC</option>
+                <option value="SC">Scheduled Caste (SC)</option>
+                <option value="ST">Scheduled Tribe (ST)</option>
+                <option value="Dhangar">Dhangar (NT-C)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblIncome">Annual Family Income (₹)</label>
+              <input type="number" id="inp-income" class="form-ctrl" placeholder="e.g. 150000" min="0">
+              <input type="range" id="income-range" class="range-ctrl mt-8" min="0" max="1500000" step="10000" value="150000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblOcc">Occupation</label>
+              <select id="inp-occ" class="form-ctrl">
+                <option value="General">General / Homemaker</option>
+                <option value="Farmer">Farmer (शेतकरी)</option>
+                <option value="Student">Student (विद्यार्थी)</option>
+                <option value="Senior Citizen">Senior Citizen</option>
+                <option value="Unemployed">Unemployed</option>
+                <option value="Salaried">Salaried</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblRation">Ration Card</label>
+              <select id="inp-ration" class="form-ctrl">
+                <option value="Orange">Orange (केशरी)</option>
+                <option value="Yellow">Yellow / BPL (पिवळे)</option>
+                <option value="White">White (शुभ्र)</option>
+                <option value="None">No Ration Card</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblLand">Agricultural Land (Ha)</label>
+              <input type="number" id="inp-land" class="form-ctrl" placeholder="0.0" min="0" step="0.1" value="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i="lblHousing">Housing Status</label>
+              <select id="inp-housing" class="form-ctrl">
+                <option value="Pucca">Own Pucca House</option>
+                <option value="Kutcha">Kutcha / Hut</option>
+                <option value="Houseless">Houseless</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-checks-row">
+            <label class="check-row"><input type="checkbox" id="chk-dom" class="check-ctrl" checked><span class="check-label" data-i="chkDom">Maharashtra Domicile</span></label>
+            <label class="check-row"><input type="checkbox" id="chk-dis" class="check-ctrl"><span class="check-label" data-i="chkDis">Certified Disability (40%+)</span></label>
+            <label class="check-row"><input type="checkbox" id="chk-hos" class="check-ctrl"><span class="check-label" data-i="chkHos">Hostel Resident</span></label>
+            <label class="check-row"><input type="checkbox" id="chk-lpg" class="check-ctrl"><span class="check-label" data-i="chkLpg">LPG Connection (PMUY)</span></label>
+          </div>
+
+          <div class="form-actions-row">
+            <button type="submit" class="btn btn-primary" id="btn-find">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span id="btn-find-txt" data-i="btnFind">Check Eligibility — All 20 Schemes</span>
+            </button>
+            <button type="reset" class="btn btn-secondary" onclick="document.getElementById('results-area').style.display='none'">
+              <span data-i="btnReset">Reset</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results -->
+      <div id="results-area" style="display:none">
+        <!-- KPI summary -->
+        <div class="results-header">
+          <div>
+            <h2 style="font-size:20px;font-weight:800;color:var(--ink)" data-i="resultsTitle">Your Eligibility Results</h2>
+            <p style="font-size:13px;color:var(--slate);margin-top:3px" id="results-summary-text"></p>
+          </div>
+          <div class="result-kpi-row">
+            <div class="result-kpi elig">
+              <svg style="width:28px;height:28px;fill:none;stroke:var(--success);stroke-width:2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <div><div class="result-kpi-num" id="cnt-elig">0</div><div class="result-kpi-label" data-i="lblElig">Eligible</div></div>
+            </div>
+            <div class="result-kpi cond">
+              <svg style="width:28px;height:28px;fill:none;stroke:var(--warn);stroke-width:2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <div><div class="result-kpi-num" id="cnt-cond">0</div><div class="result-kpi-label" data-i="lblCond">Conditional</div></div>
+            </div>
+            <div class="result-kpi inelig">
+              <svg style="width:28px;height:28px;fill:none;stroke:var(--fog);stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <div><div class="result-kpi-num" id="cnt-inelig">0</div><div class="result-kpi-label" data-i="lblInelig">Not Eligible</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:28px">
+          <h3 style="font-size:14px;font-weight:700;color:var(--success);display:flex;align-items:center;gap:7px;margin-bottom:14px">
+            <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i="secElig">Eligible Schemes</span>
+          </h3>
+          <div class="scheme-cards-grid" id="grid-elig"></div>
+        </div>
+        <div style="margin-bottom:28px">
+          <h3 style="font-size:14px;font-weight:700;color:var(--warn);display:flex;align-items:center;gap:7px;margin-bottom:14px">
+            <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i="secCond">Conditionally Eligible</span>
+          </h3>
+          <div class="scheme-cards-grid" id="grid-cond"></div>
+        </div>
+        <div class="inelig-section">
+          <details>
+            <summary>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span data-i="secInelig">View Not Eligible Schemes &amp; Reasons</span>
+            </summary>
+            <div class="scheme-cards-grid" id="grid-inelig" style="margin-top:16px"></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 3 — BENEFITS DASHBOARD
+       ════════════════════════════ -->
+  <div class="tab-view" id="view-dashboard">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title" data-i="dashTitle">My Benefits Dashboard</h1>
+        <p class="page-sub" data-i="dashSub">Run the Scheme Finder first to populate your personal benefits dashboard.</p>
+      </div>
+
+      <div id="dash-empty" class="empty-state">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <h3 data-i="dashEmptyTitle">No Results Yet</h3>
+        <p data-i="dashEmptyDesc">Use the Scheme Finder to check your eligibility. Your results will appear here.</p>
+        <button class="btn btn-primary" style="margin-top:16px" onclick="switchTab('finder')">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i="goFinder">Go to Scheme Finder</span>
+        </button>
+      </div>
+
+      <div id="dash-content" style="display:none">
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card k-blue">
+            <div class="kpi-label"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span data-i="kpiTotal">Total Potential Benefits</span></div>
+            <div class="kpi-num" id="kpi-total">₹0</div>
+            <div class="kpi-trend" id="kpi-total-sub">per year (estimated)</div>
+          </div>
+          <div class="kpi-card k-green">
+            <div class="kpi-label"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i="kpiElig">Eligible Schemes</span></div>
+            <div class="kpi-num" id="kpi-elig">0</div>
+            <div class="kpi-trend" data-i="kpiEligSub">actively matching</div>
+          </div>
+          <div class="kpi-card k-amber">
+            <div class="kpi-label"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span data-i="kpiDocs">Document Readiness</span></div>
+            <div class="kpi-num" id="kpi-docs">—%</div>
+            <div class="kpi-trend" data-i="kpiDocsSub">of mandatory docs ready</div>
+          </div>
+          <div class="kpi-card k-violet">
+            <div class="kpi-label"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg><span data-i="kpiCond">Needs Verification</span></div>
+            <div class="kpi-num" id="kpi-cond">0</div>
+            <div class="kpi-trend" data-i="kpiCondSub">conditional schemes</div>
+          </div>
+        </div>
+
+        <h2 style="font-size:17px;font-weight:800;color:var(--ink);margin-bottom:16px" data-i="kanbanTitle">Application Progress Tracker</h2>
+        <div class="kanban-wrap">
+          <div class="kanban">
+            <div class="kanban-col">
+              <div class="kanban-col-hd elig" data-i="kanbanElig">✅ Eligible</div>
+              <div id="kanban-elig"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-hd verif" data-i="kanbanVerif">⚠️ Doc Verification</div>
+              <div id="kanban-verif"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-hd applied" data-i="kanbanApplied">📋 Ready to Apply</div>
+              <div id="kanban-applied"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-hd disbursed" data-i="kanbanDisbursed">💰 Collect Benefit</div>
+              <div id="kanban-disbursed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 4 — DOCUMENT READINESS
+       ════════════════════════════ -->
+  <div class="tab-view" id="view-documents">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title" data-i="docsTitle">Document Readiness Checker</h1>
+        <p class="page-sub" data-i="docsSub">Select a scheme to see exactly which documents you need and their status.</p>
+      </div>
+
+      <div class="doc-selector-row">
+        <div class="form-group" style="flex:1;min-width:280px">
+          <label class="form-label" data-i="docsSelectLabel">Select Scheme</label>
+          <select id="doc-scheme-select" class="form-ctrl">
+            <option value="">— Choose a scheme —</option>
+          </select>
+        </div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-size:12px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px" data-i="docsReadiness">Readiness Score</div>
+          <div style="font-size:24px;font-weight:800;color:var(--ink)" id="doc-score-num">—</div>
+          <div class="doc-progress-bar" style="max-width:200px;margin-top:6px"><div class="doc-progress-fill" id="doc-progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div id="doc-alert-area"></div>
+
+      <div id="doc-table-wrap">
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <h3 data-i="docsSelectHint">Select a Scheme Above</h3>
+          <p data-i="docsSelectHintSub">Choose a scheme to see its full document checklist with readiness status.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 5 — COMPARE + WHAT-IF
+       ════════════════════════════ -->
+  <div class="tab-view" id="view-compare">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title" data-i="compareTitle">Scheme Comparison &amp; What-If Simulator</h1>
+        <p class="page-sub" data-i="compareSub">Compare up to 3 schemes side-by-side and simulate how changing your profile affects eligibility.</p>
+      </div>
+      <div class="compare-layout">
+        <!-- Comparison matrix -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <h2 style="font-size:16px;font-weight:700;color:var(--ink)" data-i="compareMatrix">Side-by-Side Comparison</h2>
+            <span style="font-size:12px;color:var(--slate)" id="compare-count-label" data-i="compareCount">0 of 3 schemes selected</span>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
+            <div class="compare-table-wrap">
+              <table class="compare-table" id="compare-table">
+                <thead>
+                  <tr>
+                    <th data-i="compAttr">Attribute</th>
+                    <th id="comp-col-1">Scheme 1</th>
+                    <th id="comp-col-2">Scheme 2</th>
+                    <th id="comp-col-3">Scheme 3</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div style="margin-bottom:14px">
+            <div style="font-size:13px;font-weight:600;color:var(--slate);margin-bottom:8px" data-i="compareAdd">Add scheme to compare:</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap" id="compare-add-chips"></div>
+          </div>
+        </div>
+
+        <!-- What-If Panel -->
+        <div class="whatif-panel">
+          <div class="whatif-title" data-i="wiTitle">What-If Simulator</div>
+          <div class="whatif-sub" data-i="wiSub">Adjust parameters and see eligibility change in real time.</div>
+
+          <div class="wi-param">
+            <div class="wi-param-label"><span data-i="wiIncome">Annual Income</span><span class="wi-param-val" id="wi-income-val">₹1,50,000</span></div>
+            <input type="range" class="range-ctrl" id="wi-income" min="0" max="1500000" step="10000" value="150000">
+          </div>
+          <div class="wi-param">
+            <div class="wi-param-label"><span data-i="wiAge">Age</span><span class="wi-param-val" id="wi-age-val">28 years</span></div>
+            <input type="range" class="range-ctrl" id="wi-age" min="1" max="90" step="1" value="28">
+          </div>
+          <div class="wi-param">
+            <div class="wi-param-label"><span data-i="wiLand">Farm Land</span><span class="wi-param-val" id="wi-land-val">0.0 Ha</span></div>
+            <input type="range" class="range-ctrl" id="wi-land" min="0" max="10" step="0.1" value="0">
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+            <label class="check-row"><input type="checkbox" id="wi-student" class="check-ctrl"><span class="check-label" data-i="wiStudent">Currently Student</span></label>
+            <label class="check-row"><input type="checkbox" id="wi-farmer" class="check-ctrl"><span class="check-label" data-i="wiFarmer">Registered Farmer</span></label>
+            <label class="check-row"><input type="checkbox" id="wi-dis" class="check-ctrl"><span class="check-label" data-i="wiDis">Disability (40%+)</span></label>
+          </div>
+
+          <div class="wi-result" id="wi-result">
+            <div class="wi-result-title" data-i="wiResultTitle">Live Eligibility Preview</div>
+            <div id="wi-result-list"></div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;margin-top:14px;justify-content:center" id="btn-wi-apply" data-i="wiApply">Apply to Full Finder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 6 — AI CHAT
+       ════════════════════════════ -->
+  <div class="tab-view" id="view-chat">
+    <div class="container">
+      <div class="chat-layout">
+        <!-- Sidebar -->
+        <aside class="chat-sidebar">
+          <div class="chat-sidebar-title">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i="suggestedQ">Suggested Questions</span>
+          </div>
+          <div id="qprompts">
+            <button class="qbtn" data-q="What is the monthly benefit amount and eligibility for Mukhyamantri Majhi Ladki Bahin Yojana?"><strong>Ladki Bahin Yojana</strong>Monthly ₹1,500 — who qualifies?</button>
+            <button class="qbtn" data-q="What is the income limit and subsidy amount for Dr. Babasaheb Ambedkar Krushi Swavalamban Yojana?"><strong>Ambedkar Krushi Yojana</strong>Income limit &amp; subsidy details</button>
+            <button class="qbtn" data-q="Who is eligible for Rajarshi Chhatrapati Shahu Maharaj EBC fee reimbursement scheme?"><strong>Rajarshi Shahu EBC</strong>50% tuition fee waiver</button>
+            <button class="qbtn" data-q="मुख्यमंत्री माझी लाडकी बहीण योजनेसाठी कोणती कागदपत्रे लागतात?"><strong>लाडकी बहीण — कागदपत्रे</strong>आवश्यक दस्तऐवज</button>
+            <button class="qbtn" data-q="What documents are needed for Shabari Gharkul housing scheme?"><strong>Shabari Gharkul</strong>ST housing grant docs</button>
+            <button class="qbtn" data-q="नमो शेतकरी महासन्मान निधी योजनेसाठी पात्रता काय आहे?"><strong>नमो शेतकरी</strong>₹6,000 वार्षिक लाभ निकष</button>
+            <button class="qbtn" data-q="What are all the schemes available for senior citizens in Maharashtra?"><strong>Senior Citizen Schemes</strong>Pension &amp; welfare benefits</button>
+            <button class="qbtn" data-q="Explain Namo Shetkari Maha Sanman Nidhi Yojana eligibility in simple words"><strong>Namo Shetkari — Simple</strong>Eligibility explained simply</button>
+          </div>
+          <div class="chat-info-box">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i="chatInfo">All answers grounded in 43 official Maharashtra PDFs &amp; GRs. Zero hallucination policy.</span>
+          </div>
+        </aside>
+
+        <!-- Chat window -->
+        <div class="chat-window">
+          <div class="chat-hd">
+            <div class="chat-hd-info">
+              <div class="chat-av">
+                <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="white"/><circle cx="15" cy="14" r="1" fill="white"/><path d="M12 4v4M8 20v2M16 20v2"/></svg>
+              </div>
+              <div>
+                <div class="chat-hd-title" data-i="chatTitle">MahaScheme AI Assistant</div>
+                <div class="chat-hd-sub" data-i="chatSub">Grounded in 20 official welfare schemes · 2,109 GR docs</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="btn-clear-chat">
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span data-i="clearChat">Clear</span>
+            </button>
+          </div>
+
+          <div class="chat-msgs" id="chat-msgs">
+            <div class="msg-row assistant">
+              <div class="msg-av"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="9" cy="14" r="1" fill="white"/><circle cx="15" cy="14" r="1" fill="white"/><path d="M12 4v4"/></svg></div>
+              <div class="msg-bubble-wrap">
+                <div class="msg-bubble" id="welcome-msg"><strong>Namaskar! 🙏</strong><br>I'm your Maharashtra Government Scheme Assistant. Ask me anything about eligibility criteria, benefits, required documents, or how to apply — in <strong>English</strong> or <strong>मराठी</strong>.</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-input-row" id="chat-form">
+            <input type="text" id="chat-inp" class="chat-input" placeholder="Ask about any scheme, eligibility, documents, or application process..." autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="btn-send" style="padding:11px 20px">
+              <span data-i="sendBtn">Send</span>
+              <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 7 — BROWSE SCHEMES
+       ════════════════════════════ -->
+  <div class="tab-view" id="view-browse">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title" data-i="browseTitle">Browse All Schemes</h1>
+        <p class="page-sub" data-i="browseSub">Explore all 20 official Maharashtra government welfare schemes with complete details.</p>
+      </div>
+      <div class="browse-toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="browse-search" placeholder="Search by scheme name, ID (e.g. S009), category, keyword...">
+        </div>
+        <div class="filter-chips" id="browse-chips">
+          <button class="fchip active" data-cat="all" data-i="catAll">All Schemes (20)</button>
+          <button class="fchip" data-cat="Education" data-i="catEdu">Education (4)</button>
+          <button class="fchip" data-cat="Agriculture" data-i="catAgri">Agriculture (4)</button>
+          <button class="fchip" data-cat="Women" data-i="catWomen">Women &amp; Child (4)</button>
+          <button class="fchip" data-cat="Senior" data-i="catSenior">Senior &amp; Disability (4)</button>
+          <button class="fchip" data-cat="Housing" data-i="catHousing">Housing &amp; Social (4)</button>
+        </div>
+      </div>
+      <div class="results-cnt" id="browse-count"></div>
+      <div class="scheme-cards-grid" id="browse-grid"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════════════════════════════
+     SCHEME DETAIL MODAL
+     ══════════════════════════════════════ -->
+<div class="modal-overlay" id="scheme-modal">
+  <div class="modal-box">
+    <div class="modal-hd">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <span style="font-size:11px;font-weight:700;padding:3px 10px;background:var(--lilac);color:var(--iris);border-radius:999px" id="modal-id-tag">S001</span>
+          <span style="font-size:11px;color:var(--slate)" id="modal-cat-tag">Education</span>
+        </div>
+        <h2 id="modal-title">Scheme Details</h2>
+        <div class="sub" id="modal-title-mr"></div>
+      </div>
+      <button class="modal-close" id="btn-modal-close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+
+    <!-- Score gauge (shown for finder results) -->
+    <div id="modal-score-wrap" class="modal-body" style="padding-bottom:0;display:none">
+      <div class="score-gauge-wrap">
+        <svg class="score-ring-lg ring-svg" id="modal-ring-svg" viewBox="0 0 36 36">
+          <circle class="ring-track" cx="18" cy="18" r="15.9"/>
+          <circle class="ring-fill" id="modal-ring-fill" cx="18" cy="18" r="15.9" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+          <text x="18" y="18" class="ring-pct" id="modal-ring-pct" style="font-size:7px;font-weight:800;fill:var(--ink);text-anchor:middle;dominant-baseline:central;transform:rotate(90deg) translate(0,0)">0%</text>
+        </svg>
+        <div class="score-gauge-info">
+          <h3 id="modal-score-label">0% Match Score</h3>
+          <p id="modal-scheme-name-sub" style="color:var(--slate);font-size:14px"></p>
+          <div id="modal-status-pill" class="score-label"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-body" id="modal-body-content"></div>
+
+    <div class="modal-ft">
+      <a href="#" class="btn btn-primary" id="modal-portal-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span data-i="officialPortal">Official Portal</span>
+      </a>
+      <button class="btn btn-secondary" onclick="document.getElementById('scheme-modal').classList.remove('open')"><span data-i="closeModal">Close</span></button>
+      <button class="btn btn-ghost" id="modal-ask-ai-btn">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-i="askAiAbout">Ask AI About This</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ -->
+<footer style="background:var(--white);border-top:1px solid var(--border);padding:24px 0;margin-top:auto">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+    <div>
+      <p style="font-size:13px;color:var(--slate)">MahaScheme AI — Grounded RAG Platform · Google Gemini · Sentence Transformers · ChromaDB</p>
+      <p style="font-size:11px;color:var(--fog);margin-top:3px">For official applications, visit designated government portals. Data sourced from official Maharashtra GRs.</p>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <a href="https://mahadbt.maharashtra.gov.in" target="_blank" rel="noopener" style="font-size:13px;color:var(--slate);display:flex;align-items:center;gap:5px">
+        <svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/></svg>MahaDBT
+      </a>
+      <a href="https://aaplesarkar.mahaonline.gov.in" target="_blank" rel="noopener" style="font-size:13px;color:var(--slate);display:flex;align-items:center;gap:5px">
+        <svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/></svg>Aaple Sarkar
+      </a>
+      <a href="/api/docs" target="_blank" style="font-size:13px;color:var(--slate);display:flex;align-items:center;gap:5px">
+        <svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>API Docs
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav">
+  <button class="mn-btn active" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Overview</button>
+  <button class="mn-btn" data-tab="finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Finder</button>
+  <button class="mn-btn" data-tab="chat"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</button>
+  <button class="mn-btn" data-tab="browse"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Browse</button>
+  <button class="mn-btn" data-tab="compare"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Compare</button>
+</nav>
+
+<script src="./app.js"></script>
+</body>
+</html>
