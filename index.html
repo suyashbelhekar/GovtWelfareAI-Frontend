@@ -179,6 +179,83 @@
       </div>
     </section>
 
+    <!-- Quick Category Icon Grid (myScheme-inspired) -->
+    <section class="cat-icons-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag" data-i="quickCatTag">Quick Browse</div>
+          <h2 class="section-title" data-i="quickCatTitle">Find Schemes Based on Categories</h2>
+          <p class="section-sub" data-i="quickCatSub">Select a welfare category below to view eligible Maharashtra Government schemes.</p>
+        </div>
+        <div class="cat-icons-grid">
+          <button type="button" class="cat-icon-tile" onclick="openCategoryBrowse('Education')">
+            <div class="cat-tile-ico ico-blue"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span class="cat-tile-cnt" data-i="cat4Schemes">4 Schemes</span>
+            <strong class="cat-tile-name" data-i="qcEdu">Education &amp; Scholarships</strong>
+          </button>
+          <button type="button" class="cat-icon-tile" onclick="openCategoryBrowse('Agriculture')">
+            <div class="cat-tile-ico ico-green"><svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 4 3 8 9 8z"/><path d="M12 12c0-5 5-8 9-8 0 4-3 8-9 8z"/></svg></div>
+            <span class="cat-tile-cnt" data-i="cat4Schemes">4 Schemes</span>
+            <strong class="cat-tile-name" data-i="qcAgri">Agriculture &amp; Farmers</strong>
+          </button>
+          <button type="button" class="cat-icon-tile" onclick="openCategoryBrowse('Women')">
+            <div class="cat-tile-ico ico-rose"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <span class="cat-tile-cnt" data-i="cat4Schemes">4 Schemes</span>
+            <strong class="cat-tile-name" data-i="qcWomen">Women &amp; Child</strong>
+          </button>
+          <button type="button" class="cat-icon-tile" onclick="openCategoryBrowse('Senior')">
+            <div class="cat-tile-ico ico-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></div>
+            <span class="cat-tile-cnt" data-i="cat4Schemes">4 Schemes</span>
+            <strong class="cat-tile-name" data-i="qcSenior">Senior &amp; Divyang</strong>
+          </button>
+          <button type="button" class="cat-icon-tile" onclick="openCategoryBrowse('Housing')">
+            <div class="cat-tile-ico ico-violet"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
+            <span class="cat-tile-cnt" data-i="cat4Schemes">4 Schemes</span>
+            <strong class="cat-tile-name" data-i="qcHousing">Housing &amp; Shelter</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works — Easy Steps (myScheme-inspired) -->
+    <section class="how-it-works-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-tag" data-i="hiwTag">How it works</div>
+          <h2 class="section-title" data-i="hiwTitle">Easy Steps to Apply for Government Schemes</h2>
+        </div>
+        <div class="hiw-steps-row">
+          <article class="hiw-card" onclick="switchTab('finder')">
+            <div class="hiw-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 data-i="hiwS1Title">Enter Details</h3>
+            <p data-i="hiwS1Desc">Start by entering your <strong>basic profile details</strong> like age, income, category, and occupation.</p>
+          </article>
+          <div class="hiw-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <article class="hiw-card hiw-card-featured" onclick="switchTab('finder')">
+            <div class="hiw-icon">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 data-i="hiwS2Title">Search &amp; Match</h3>
+            <p data-i="hiwS2Desc">Our rule engine will <strong>find the relevant schemes</strong> with exact eligibility match scores.</p>
+          </article>
+          <div class="hiw-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <article class="hiw-card" onclick="switchTab('documents')">
+            <div class="hiw-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 data-i="hiwS3Title">Select &amp; Apply</h3>
+            <p data-i="hiwS3Desc"><strong>Check required documents</strong> and apply directly on the official government portal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Scheme Categories Showcase -->
     <section class="categories-section">
       <div class="container">
