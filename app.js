@@ -7,16 +7,16 @@
 const T = {
   en:{
     tabOverview:'Overview',tabFinder:'Scheme Finder',tabDashboard:'Benefits',
-    tabDocs:'Documents',tabCompare:'Compare',tabChat:'AI Assistant',tabBrowse:'Browse Schemes',
+    tabDocs:'Documents',tabAllSchemes:'All Schemes',tabChat:'AI Assistant',tabBrowse:'Browse Schemes',
     statDocs:'GR Docs Indexed',statSchemes:'Active Schemes',statMatch:'Deterministic Match',statBenefit:'Max Annual Benefit',
-    heroCta1:'Find My Schemes — 2 Min Check',heroCta2:'What-If Simulator',
+    heroCta1:'Find My Schemes — 2 Min Check',heroCta2:'All Schemes Overview',
     featureTag:'Platform Features',featureTitle:'Everything You Need in One Place',
     featureSub:'From eligibility matching to document preparation — a complete welfare access platform.',
     f1Title:'Instant Eligibility Matcher',f1Desc:'Deterministic rule engine checks all 20 schemes simultaneously. See your match score, matched conditions, and GR citations.',
     f2Title:'Document Readiness Checker',f2Desc:'See exactly which documents you have, which are missing, and get links to official Maha-E-Seva application forms.',
-    f3Title:'What-If Simulator',f3Desc:'Interactively tweak income, age, category and see eligibility change in real time.',
+    f3Title:'All Schemes Overview',f3Desc:'Explore all 20 Maharashtra welfare schemes in one structured overview with categories, departments, levels, and official portals.',
     f4Title:'Personal Benefits Dashboard',f4Desc:'Track eligible schemes in a Kanban board. See total potential benefits and application steps.',
-    tryNow:'Try Now',checkDocs:'Check Documents',simulate:'Simulate',viewDash:'View Dashboard',
+    tryNow:'Try Now',checkDocs:'Check Documents',viewAllSchemes:'View All Schemes',viewDash:'View Dashboard',
     finderTitle:'Scheme Eligibility Finder',finderSub:'Fill your profile once — instantly see all 20 schemes ranked by match score.',
     presetsLabel:'Quick Presets:',
     lblAge:'Age (Years)',lblGender:'Gender',lblCaste:'Social Category',
@@ -37,13 +37,12 @@ const T = {
     docsTitle:'Document Readiness Checker',docsSub:'Select a scheme to see required documents and their status.',
     docsSelectLabel:'Select Scheme',docsReadiness:'Readiness Score',
     docsSelectHint:'Select a Scheme Above',docsSelectHintSub:'Choose a scheme to see its full document checklist.',
-    compareTitle:'Scheme Comparison & What-If Simulator',compareSub:'Compare up to 3 schemes side-by-side and simulate eligibility changes.',
-    compareMatrix:'Side-by-Side Comparison',compareCount:'0 of 3 schemes selected',compareAdd:'Add scheme to compare:',
-    compAttr:'Attribute',
-    wiTitle:'What-If Simulator',wiSub:'Adjust parameters and see eligibility change in real time.',
-    wiIncome:'Annual Income',wiAge:'Age',wiLand:'Farm Land',
-    wiStudent:'Currently Student',wiFarmer:'Registered Farmer',wiDis:'Disability (40%+)',
-    wiResultTitle:'Live Eligibility Preview',wiApply:'Apply to Full Finder',
+    allSchemesTitle:'All Maharashtra Government Schemes',allSchemesSub:'Complete structured overview of all 20 official Maharashtra welfare schemes, departments, government levels, and direct portals.',
+    asTotal:'Total Schemes',asTotalSub:'Official Maharashtra schemes',
+    asActive:'Active Schemes',asActiveSub:'Currently accepting applications',
+    asState:'State Schemes',asStateSub:'Maharashtra State funded',
+    asCentral:'Centrally Sponsored',asCentralSub:'Joint / Central assistance',
+    thId:'ID',thScheme:'Scheme & Overview',thCategory:'Category',thDept:'Department',thLevel:'Level',thStatus:'Status',thActions:'Actions',
     suggestedQ:'Suggested Questions',chatInfo:'All answers grounded in 43 official Maharashtra PDFs & GRs. Zero hallucination.',
     chatTitle:'MahaScheme AI Assistant',chatSub:'Grounded in 20 official welfare schemes · 2,109 GR docs',
     clearChat:'Clear',sendBtn:'Send',
@@ -65,16 +64,16 @@ const T = {
   },
   mr:{
     tabOverview:'आढावा',tabFinder:'योजना शोधक',tabDashboard:'लाभ',
-    tabDocs:'कागदपत्रे',tabCompare:'तुलना',tabChat:'AI सहाय्यक',tabBrowse:'सर्व योजना',
+    tabDocs:'कागदपत्रे',tabAllSchemes:'सर्व योजना आढावा',tabChat:'AI सहाय्यक',tabBrowse:'योजना पहा',
     statDocs:'शासन निर्णय दस्तऐवज',statSchemes:'सक्रिय योजना',statMatch:'निश्चित जुळणी',statBenefit:'कमाल वार्षिक लाभ',
-    heroCta1:'माझ्या योजना शोधा — २ मिनिटे',heroCta2:'What-If सिम्युलेटर',
+    heroCta1:'माझ्या योजना शोधा — २ मिनिटे',heroCta2:'सर्व योजना आढावा',
     featureTag:'प्लॅटफॉर्म वैशिष्ट्ये',featureTitle:'एकाच ठिकाणी सर्व काही',
     featureSub:'पात्रता जुळणीपासून कागदपत्र तयारीपर्यंत — एक संपूर्ण कल्याण पोर्टल.',
     f1Title:'तत्काळ पात्रता जुळणी',f1Desc:'२० योजनांची एकत्र तपासणी. जुळणी गुण, अटी आणि शासन निर्णय उद्धरण पहा.',
     f2Title:'कागदपत्र तयारी तपासक',f2Desc:'कोणती कागदपत्रे आहेत, कोणती नाहीत ते पहा आणि अधिकृत फॉर्म मिळवा.',
-    f3Title:'What-If सिम्युलेटर',f3Desc:'उत्पन्न, वय, प्रवर्ग बदलून पात्रता बदल रिअल टाइममध्ये पहा.',
+    f3Title:'सर्व योजनांचा आढावा',f3Desc:'सर्व २० महाराष्ट्र शासकीय योजना, विभाग, स्तर आणि अधिकृत पोर्टल एकाच ठिकाणी पहा.',
     f4Title:'वैयक्तिक लाभ डॅशबोर्ड',f4Desc:'पात्र योजना ट्रॅक करा. एकूण संभाव्य लाभ व अर्ज टप्पे पहा.',
-    tryNow:'आत्ता करा',checkDocs:'कागदपत्रे तपासा',simulate:'सिम्युलेट करा',viewDash:'डॅशबोर्ड पहा',
+    tryNow:'आत्ता करा',checkDocs:'कागदपत्रे तपासा',viewAllSchemes:'सर्व योजना पहा',viewDash:'डॅशबोर्ड पहा',
     finderTitle:'योजना पात्रता शोधक',finderSub:'एकदा माहिती भरा — २० योजना जुळणी गुणांसह पहा.',
     presetsLabel:'जलद प्रोफाईल:',
     lblAge:'वय (वर्षे)',lblGender:'लिंग',lblCaste:'सामाजिक प्रवर्ग',
@@ -95,13 +94,12 @@ const T = {
     docsTitle:'कागदपत्र तयारी तपासक',docsSub:'आवश्यक कागदपत्रे व त्यांची स्थिती पाहण्यासाठी योजना निवडा.',
     docsSelectLabel:'योजना निवडा',docsReadiness:'तयारी गुण',
     docsSelectHint:'वरून योजना निवडा',docsSelectHintSub:'संपूर्ण कागदपत्र यादी पाहण्यासाठी योजना निवडा.',
-    compareTitle:'योजना तुलना व What-If सिम्युलेटर',compareSub:'३ योजना एकत्र तुलना करा आणि पात्रता बदल सिम्युलेट करा.',
-    compareMatrix:'बाजू-बाजू तुलना',compareCount:'० पैकी ३ योजना निवडल्या',compareAdd:'तुलनेसाठी योजना जोडा:',
-    compAttr:'वैशिष्ट्य',
-    wiTitle:'What-If सिम्युलेटर',wiSub:'पॅरामीटर्स बदला आणि पात्रता बदल रिअल टाइममध्ये पहा.',
-    wiIncome:'वार्षिक उत्पन्न',wiAge:'वय',wiLand:'शेत जमीन',
-    wiStudent:'सध्या विद्यार्थी',wiFarmer:'नोंदणीकृत शेतकरी',wiDis:'दिव्यांग (४०%+)',
-    wiResultTitle:'लाइव्ह पात्रता पूर्वावलोकन',wiApply:'संपूर्ण शोधकास लागू करा',
+    allSchemesTitle:'सर्व महाराष्ट्र शासकीय योजना',allSchemesSub:'सर्व २० अधिकृत महाराष्ट्र कल्याणकारी योजना, विभाग, शासन स्तर आणि अधिकृत पोर्टलचा संपूर्ण आढावा.',
+    asTotal:'एकूण योजना',asTotalSub:'अधिकृत महाराष्ट्र योजना',
+    asActive:'सक्रिय योजना',asActiveSub:'सध्या अर्ज स्वीकारत आहेत',
+    asState:'राज्य योजना',asStateSub:'महाराष्ट्र राज्य पुरस्कृत',
+    asCentral:'केंद्र पुरस्कृत',asCentralSub:'संयुक्त / केंद्र सहाय्यित',
+    thId:'क्र.',thScheme:'योजना व आढावा',thCategory:'प्रवर्ग',thDept:'विभाग',thLevel:'स्तर',thStatus:'स्थिती',thActions:'कृती',
     suggestedQ:'सुचवलेले प्रश्न',chatInfo:'सर्व उत्तरे ४३ अधिकृत महाराष्ट्र PDFs आणि शासन निर्णयांवर आधारित.',
     chatTitle:'महा-योजना AI सहाय्यक',chatSub:'२० अधिकृत योजना · २,१०९ शासन निर्णय',
     clearChat:'साफ करा',sendBtn:'पाठवा',
@@ -144,8 +142,7 @@ const API_BASE = (function() {
 const S = {
   lang:'en', tab:'overview',
   schemes:[], lastResults:null,
-  compareList:[], chatHistory:[],
-  wiCaste:'General', wiGender:'Female',
+  chatHistory:[],
 };
 
 function t(){ return T[S.lang]; }
@@ -163,10 +160,9 @@ document.addEventListener('DOMContentLoaded', () => {
   setupIncomeSlider();
   setupChat();
   setupCatalog();
+  setupAllSchemes();
   setupModal();
   setupDocChecker();
-  setupCompare();
-  setupWhatIf();
   animateStats();
   fetchHealth();
   loadSchemes();
@@ -199,6 +195,7 @@ function setupLang(){
     S.lang = S.lang==='en' ? 'mr' : 'en';
     applyLang();
     renderCatalog();
+    renderAllSchemes();
     if(S.lastResults) renderResults(S.lastResults);
   });
 }
@@ -285,10 +282,6 @@ function setupPresets(){
       el('chk-hos').checked=d.hos; el('chk-lpg').checked=d.lpg;
       const r = el('income-range');
       if(r){ r.value=d.income; updateRangeGradient(r); }
-      // Also seed what-if
-      el('wi-income').value=d.income; el('wi-age').value=d.age;
-      S.wiCaste=d.caste; S.wiGender=d.gender;
-      updateWiLabels(); runWhatIf();
       evalProfile();
     });
   });
@@ -404,7 +397,7 @@ function schemeCardHtml(s, type, context='finder'){
     portal: s.official_portal_url||'#', status: s.status, statusMr: s.status_mr||'',
   }));
 
-  const addCompBtn = context==='finder' ? `<button class="btn-card btn-card-g" onclick="addToCompare('${s.scheme_id}',${JSON.stringify(esc(title))})"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Compare</button>` : '';
+  const addCompBtn = '';
 
   return `<div class="scheme-card">
     <div class="sc-top">
@@ -621,205 +614,93 @@ function markDocReady(btn){
 }
 
 /* ═══════════════════════════════════════
-   COMPARE
+   ALL SCHEMES OVERVIEW
    ═══════════════════════════════════════ */
-const COMPARE_ATTRS = [
-  {key:'category',       label_en:'Category',         label_mr:'प्रकार'},
-  {key:'key_benefit_en', label_en:'Key Benefit',      label_mr:'मुख्य लाभ'},
-  {key:'match_percentage',label_en:'Match Score',     label_mr:'जुळणी गुण', fmt:v=>v+'%'},
-  {key:'status',         label_en:'Status',           label_mr:'स्थिती'},
-];
-const DETAIL_ATTRS = [
-  {label_en:'Department',    label_mr:'विभाग',    fn: d=>d.department?.en||'—'},
-  {label_en:'Application Mode',label_mr:'अर्ज पद्धत', fn: d=>d.application_guidelines?.Application_Mode||'—'},
-  {label_en:'Application Fee', label_mr:'शुल्क', fn: d=>d.application_guidelines?.Application_Fee||'Free'},
-  {label_en:'Portal',          label_mr:'पोर्टल', fn: d=>d.official_portal_url?`<a href="${d.official_portal_url}" target="_blank" rel="noopener" style="color:var(--iris)">${d.official_portal_url.replace('https://','')}</a>`:'—'},
-];
-
-function setupCompare(){
-  el('btn-wi-apply').addEventListener('click', applyWhatIfToFinder);
+function setupAllSchemes(){
+  const inp = el('all-schemes-search');
+  const cat = el('all-schemes-cat');
+  const lvl = el('all-schemes-level');
+  if(inp) inp.addEventListener('input', renderAllSchemes);
+  if(cat) cat.addEventListener('change', renderAllSchemes);
+  if(lvl) lvl.addEventListener('change', renderAllSchemes);
 }
 
-function addToCompare(schemeId, name){
-  if(S.compareList.includes(schemeId)){ alert('Already in comparison.'); return; }
-  if(S.compareList.length>=3){ alert('Maximum 3 schemes for comparison.'); return; }
-  S.compareList.push(schemeId);
-  renderCompareTable();
-}
+function renderAllSchemes(){
+  const tbody = el('all-schemes-tbody');
+  if(!tbody) return;
+  const isMr = S.lang === 'mr';
+  const tr = t();
 
-async function renderCompareTable(){
-  const isMr = S.lang==='mr';
-  const count = S.compareList.length;
-  if(el('compare-count-label')) el('compare-count-label').textContent = `${count} of 3 schemes selected`;
+  // Update KPI summary counts from full catalog
+  const total = S.schemes.length;
+  const activeCount = S.schemes.filter(s=>(s.status||'Active').toLowerCase()==='active').length;
+  const stateCount = S.schemes.filter(s=>(s.level||'').toLowerCase()==='state').length;
+  const centralCount = total - stateCount;
+  if(el('as-total-count')) el('as-total-count').textContent = total;
+  if(el('as-active-count')) el('as-active-count').textContent = activeCount;
+  if(el('as-state-count')) el('as-state-count').textContent = stateCount;
+  if(el('as-central-count')) el('as-central-count').textContent = centralCount;
 
-  // Fetch all scheme details
-  const details = await Promise.all(S.compareList.map(id=>fetch(`${API_BASE}/schemes/${id}`).then(r=>r.json()).catch(()=>null)));
-  // Also get eligibility results if available
-  const eligMap = {};
-  if(S.lastResults){
-    [...S.lastResults.eligible_schemes,...S.lastResults.conditional_schemes,...S.lastResults.ineligible_schemes].forEach(s=>{ eligMap[s.scheme_id]=s; });
+  const q = (el('all-schemes-search')?.value||'').trim().toLowerCase();
+  const catFilter = el('all-schemes-cat')?.value||'all';
+  const lvlFilter = el('all-schemes-level')?.value||'all';
+
+  const filtered = S.schemes.filter(s=>{
+    const matchQ = !q ||
+      (s.scheme_id||'').toLowerCase().includes(q) ||
+      (s.scheme_name_en||'').toLowerCase().includes(q) ||
+      (s.scheme_name_mr||'').toLowerCase().includes(q) ||
+      (s.department_en||'').toLowerCase().includes(q) ||
+      (s.department_mr||'').toLowerCase().includes(q) ||
+      (s.category||'').toLowerCase().includes(q) ||
+      (s.brief_description_en||'').toLowerCase().includes(q) ||
+      (s.brief_description_mr||'').toLowerCase().includes(q);
+    const matchCat = catFilter==='all' || (s.category||'').toLowerCase().includes(catFilter.toLowerCase());
+    const matchLvl = lvlFilter==='all' || (s.level||'').toLowerCase()===lvlFilter.toLowerCase();
+    return matchQ && matchCat && matchLvl;
+  });
+
+  const cnt = el('all-schemes-count');
+  if(cnt) cnt.textContent = `${tr.showing} ${filtered.length} ${tr.of} ${total} ${tr.schemes}`;
+
+  if(!filtered.length){
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--slate)">${tr.noSchemes}</td></tr>`;
+    return;
   }
 
-  // Build column headers
-  for(let i=0;i<3;i++){
-    const col = el(`comp-col-${i+1}`);
-    if(col){
-      if(i < S.compareList.length){
-        const d = details[i];
-        const id = S.compareList[i];
-        const name = d ? (isMr?(d.scheme_name?.mr||d.scheme_id):d.scheme_name?.en||d.scheme_id) : id;
-        col.innerHTML = `<div style="font-weight:700;color:var(--ink);font-size:13px">${esc(name)}</div>
-          <span class="badge badge-id" style="margin-top:4px;display:inline-block">${id}</span>
-          <button class="compare-remove" onclick="removeFromCompare('${id}')" style="display:block;margin-top:6px">✕ Remove</button>`;
-      } else {
-        col.innerHTML = `<span style="color:var(--fog);font-size:13px">—</span>`;
-      }
-    }
-  }
+  tbody.innerHTML = filtered.map(s=>{
+    const name = isMr ? (s.scheme_name_mr || s.scheme_name_en) : s.scheme_name_en;
+    const subName = isMr ? s.scheme_name_en : (s.scheme_name_mr || '');
+    const desc = isMr ? (s.brief_description_mr || s.brief_description_en || '') : (s.brief_description_en || '');
+    const dept = isMr ? (s.department_mr || s.department_en || '—') : (s.department_en || '—');
+    const level = s.level || 'State';
+    const status = s.status || 'Active';
+    const portal = s.official_portal_url || '';
 
-  // Build rows
-  let rows = '';
-  // Basic attrs from eligibility result
-  const basicRows = [
-    {label:'Category / प्रकार', fn:(d,e)=>e?.category||d?.category||'—'},
-    {label:'Key Benefit / मुख्य लाभ', fn:(d,e)=>esc(isMr?(e?.key_benefit_mr||e?.key_benefit_en||'—'):(e?.key_benefit_en||'—'))},
-    {label:'Match Score / जुळणी', fn:(d,e)=>e?`<span style="font-weight:700;color:${e.match_percentage>=75?'var(--emerald)':e.match_percentage>=45?'var(--amber)':'var(--rose)'}">${e.match_percentage}%</span>`:'—'},
-    {label:'Status / स्थिती', fn:(d,e)=>e?`<span class="badge ${e.status==='Likely Eligible'?'badge-elig':e.status==='Needs Verification'?'badge-cond':'badge-inelig'}">${isMr?e.status_mr:e.status}</span>`:'—'},
-    ...DETAIL_ATTRS.map(a=>({label:`${a.label_en} / ${a.label_mr}`, fn:(d)=>a.fn(d)})),
-    {label:'Benefits / लाभ', fn:(d,e)=>{
-      const bs = d?.benefits||[];
-      return bs.length ? esc(isMr?(bs[0].benefit_description_mr||bs[0].benefit_description_en):(bs[0].benefit_description_en||'—')).substring(0,80)+'…' : '—';
-    }},
-    {label:'Required Documents / कागदपत्रे', fn:(d)=>{
-      const docs = d?.document_checklist||[];
-      const mand = docs.filter(isMandatory);
-      return `${mand.length} mandatory, ${docs.length-mand.length} optional`;
-    }},
-  ];
-
-  basicRows.forEach(row=>{
-    let cells = '';
-    for(let i=0;i<3;i++){
-      const d = i<details.length ? details[i] : null;
-      const e = d && eligMap[S.compareList[i]] ? eligMap[S.compareList[i]] : null;
-      cells += `<td>${d ? row.fn(d,e) : '<span style="color:var(--fog)">—</span>'}</td>`;
-    }
-    rows += `<tr><td class="scheme-col">${row.label}</td>${cells}</tr>`;
-  });
-
-  el('compare-tbody').innerHTML = rows;
-
-  // Add-chips: show schemes not yet added
-  buildCompareAddChips();
-}
-
-function buildCompareAddChips(){
-  const wrap = el('compare-add-chips');
-  if(!wrap) return;
-  wrap.innerHTML = '';
-  if(S.compareList.length>=3){ wrap.innerHTML='<span style="font-size:12px;color:var(--slate)">Maximum 3 schemes reached.</span>'; return; }
-  const isMr = S.lang==='mr';
-  S.schemes.filter(s=>!S.compareList.includes(s.scheme_id)).slice(0,10).forEach(s=>{
-    const name = isMr?s.scheme_name_mr:s.scheme_name_en;
-    const btn = document.createElement('button');
-    btn.className='preset-chip';
-    btn.textContent = s.scheme_id+' — '+name.substring(0,30)+(name.length>30?'…':'');
-    btn.onclick=()=>addToCompare(s.scheme_id, name);
-    wrap.appendChild(btn);
-  });
-}
-
-function removeFromCompare(id){
-  S.compareList = S.compareList.filter(x=>x!==id);
-  renderCompareTable();
-}
-
-/* ═══════════════════════════════════════
-   WHAT-IF SIMULATOR
-   ═══════════════════════════════════════ */
-const WI_QUICK_SCHEMES = ['S005','S008','S009','S013','S014','S017','S018'];
-
-function setupWhatIf(){
-  ['wi-income','wi-age','wi-land'].forEach(id=>{
-    const inp = el(id);
-    if(inp){
-      inp.addEventListener('input', ()=>{ updateWiLabels(); runWhatIf(); updateRangeGradient(inp); });
-    }
-  });
-  ['wi-student','wi-farmer','wi-dis'].forEach(id=>{
-    const inp = el(id);
-    if(inp) inp.addEventListener('change', runWhatIf);
-  });
-  updateWiLabels();
-  runWhatIf();
-}
-
-function updateWiLabels(){
-  const income = parseInt(el('wi-income')?.value)||0;
-  const age = parseInt(el('wi-age')?.value)||0;
-  const land = parseFloat(el('wi-land')?.value)||0;
-  if(el('wi-income-val')) el('wi-income-val').textContent = '₹'+income.toLocaleString('en-IN');
-  if(el('wi-age-val'))    el('wi-age-val').textContent    = age+' years';
-  if(el('wi-land-val'))   el('wi-land-val').textContent   = land.toFixed(1)+' Ha';
-}
-
-async function runWhatIf(){
-  const income  = parseInt(el('wi-income')?.value)||0;
-  const age     = parseInt(el('wi-age')?.value)||0;
-  const land    = parseFloat(el('wi-land')?.value)||0;
-  const student = el('wi-student')?.checked||false;
-  const farmer  = el('wi-farmer')?.checked||false;
-  const dis     = el('wi-dis')?.checked||false;
-
-  const payload = {
-    age, annual_income:income, land_area_hectares:land,
-    gender: S.wiGender||'Female',
-    caste_category: S.wiCaste||'General',
-    is_maharashtra_domicile: true,
-    is_student: student, is_farmer: farmer,
-    has_disability: dis, disability_percentage: dis?40:0,
-    occupation: farmer?'Farmer': student?'Student': age>=65?'Senior Citizen':'General',
-    ration_card: income<=100000?'Yellow':income<=250000?'Orange':'White',
-    housing_status: 'Pucca', has_lpg_connection: false,
-  };
-
-  try {
-    const res = await fetch(`${API_BASE}/evaluate-eligibility`, {
-      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
-    });
-    if(!res.ok) return;
-    const data = await res.json();
-    const isMr = S.lang==='mr';
-    const all = [...data.eligible_schemes,...data.conditional_schemes,...data.ineligible_schemes];
-    const watched = all.filter(s=>WI_QUICK_SCHEMES.includes(s.scheme_id));
-    const listHtml = watched.map(s=>{
-      const name = (isMr?s.scheme_name_mr:s.scheme_name_en).substring(0,30)+'…';
-      const cls = s.status==='Likely Eligible'?'wi-status-elig': s.status==='Needs Verification'?'wi-status-cond':'wi-status-inelig';
-      const statusTxt = isMr?s.status_mr:s.status;
-      return `<div class="wi-scheme-row">
-        <span class="wi-scheme-name">${esc(name)}</span>
-        <span class="wi-scheme-status ${cls}">${esc(statusTxt)}</span>
-      </div>`;
-    }).join('');
-    const resDiv = el('wi-result-list');
-    if(resDiv) resDiv.innerHTML = listHtml + `<div style="margin-top:10px;font-size:12px;color:var(--slate);font-weight:600">
-      Total eligible: <strong style="color:var(--success)">${data.eligible_count}</strong> &nbsp;|&nbsp; Conditional: <strong style="color:var(--warn)">${data.conditional_count}</strong>
-    </div>`;
-  } catch(e){}
-}
-
-function applyWhatIfToFinder(){
-  const income = el('wi-income')?.value||0;
-  const age    = el('wi-age')?.value||0;
-  const land   = el('wi-land')?.value||0;
-  if(el('inp-age'))    el('inp-age').value    = age;
-  if(el('inp-income')) el('inp-income').value = income;
-  if(el('inp-land'))   el('inp-land').value   = land;
-  if(el('chk-dis'))    el('chk-dis').checked  = el('wi-dis')?.checked||false;
-  const r = el('income-range');
-  if(r){ r.value=income; updateRangeGradient(r); }
-  switchTab('finder');
-  evalProfile();
+    return `<tr>
+      <td><span class="badge badge-id">${esc(s.scheme_id)}</span></td>
+      <td>
+        <div class="as-scheme-title">${esc(name)}</div>
+        ${subName ? `<div class="as-scheme-sub">${esc(subName)}</div>` : ''}
+        <div class="as-scheme-desc">${esc(desc)}</div>
+      </td>
+      <td><span class="badge badge-cat">${esc(s.category||'—')}</span></td>
+      <td style="max-width:200px;color:var(--ink);font-weight:500">${esc(dept)}</td>
+      <td style="white-space:nowrap">${esc(level)}</td>
+      <td><span class="badge badge-elig">${esc(status)}</span></td>
+      <td>
+        <div class="as-actions">
+          <button class="btn-card btn-card-p" onclick="openModal('${esc(s.scheme_id)}','')">
+            ${isMr?'तपशील':'Details'}
+          </button>
+          <button class="btn-card btn-card-s" onclick="askAiAbout('${esc(s.scheme_id)}',${JSON.stringify(esc(name))})">
+            ${isMr?'AI':'Ask AI'}
+          </button>
+          ${portal ? `<a class="btn-card btn-card-g" href="${esc(portal)}" target="_blank" rel="noopener">${isMr?'पोर्टल':'Portal'}</a>` : ''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
 }
 
 /* ═══════════════════════════════════════
@@ -956,7 +837,7 @@ async function loadSchemes(){
     if(!res.ok) throw new Error();
     S.schemes = (await res.json()).schemes||[];
     renderCatalog();
-    buildCompareAddChips();
+    renderAllSchemes();
     // Populate doc selector with all schemes
     const sel = el('doc-scheme-select');
     if(sel && S.schemes.length){
@@ -1041,10 +922,6 @@ function renderCatalog(){
         <button class="btn-card btn-card-s" onclick="askAiAbout('${s.scheme_id}',${JSON.stringify(esc(isMr?s.scheme_name_mr:s.scheme_name_en))})">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           ${isMr?'AI विचारा':'Ask AI'}
-        </button>
-        <button class="btn-card btn-card-g" onclick="addToCompare('${s.scheme_id}',${JSON.stringify(esc(isMr?s.scheme_name_mr:s.scheme_name_en))})">
-          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Compare
         </button>
       </div>
     </div>`;

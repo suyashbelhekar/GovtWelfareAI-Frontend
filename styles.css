@@ -445,49 +445,24 @@ select.form-ctrl{appearance:none;background-image:url("data:image/svg+xml,%3Csvg
 .upload-btn svg{width:13px;height:13px;fill:none;stroke:white;stroke-width:2}
 
 /* ════════════════════════════════════
-   PAGE 6 — COMPARISON + WHAT-IF
+   PAGE 6 — ALL SCHEMES OVERVIEW
    ════════════════════════════════════ */
-.compare-layout{display:grid;grid-template-columns:1fr 380px;gap:24px}
-.compare-table-wrap{overflow-x:auto}
-.compare-table{width:100%;border-collapse:collapse}
-.compare-table th{padding:12px 16px;text-align:left;font-size:12px;font-weight:700;
+.all-schemes-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.all-schemes-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.all-schemes-filters{display:flex;gap:12px;flex-wrap:wrap}
+.all-schemes-table-wrap{overflow-x:auto}
+.all-schemes-table{width:100%;border-collapse:collapse}
+.all-schemes-table th{padding:12px 16px;text-align:left;font-size:12px;font-weight:700;
   text-transform:uppercase;letter-spacing:.04em;color:var(--slate);
-  background:var(--canvas);border-bottom:2px solid var(--border)}
-.compare-table td{padding:12px 16px;border-bottom:1px solid var(--border);
+  background:var(--canvas);border-bottom:2px solid var(--border);white-space:nowrap}
+.all-schemes-table td{padding:14px 16px;border-bottom:1px solid var(--border);
   font-size:13px;color:var(--indigo);vertical-align:top}
-.compare-table tr:hover td{background:#fafbff}
-.compare-table .scheme-col{font-weight:700;color:var(--ink);min-width:180px}
-.compare-add-btn{border:2px dashed var(--border);background:transparent;
-  color:var(--slate);padding:12px 20px;border-radius:var(--r-md);
-  font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;
-  width:100%;justify-content:center;transition:all var(--t)}
-.compare-add-btn:hover{border-color:var(--iris);color:var(--iris);background:var(--lilac)}
-.compare-add-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
-.compare-remove{padding:3px 8px;background:var(--danger-bg);color:var(--danger);
-  border:none;border-radius:var(--r-sm);font-size:11px;cursor:pointer}
-
-/* What-if */
-.whatif-panel{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:24px}
-.whatif-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
-.whatif-sub{font-size:12px;color:var(--slate);margin-bottom:20px}
-.wi-param{margin-bottom:20px}
-.wi-param-label{display:flex;justify-content:space-between;align-items:center;
-  font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
-.wi-param-val{font-weight:700;color:var(--iris)}
-.wi-result{background:linear-gradient(135deg,var(--lilac),rgba(66,85,255,.05));
-  border:1px solid rgba(66,85,255,.2);border-radius:var(--r-md);padding:16px;margin-top:16px}
-.wi-result-title{font-size:12px;font-weight:700;color:var(--iris);text-transform:uppercase;
-  letter-spacing:.05em;margin-bottom:12px}
-.wi-scheme-row{display:flex;align-items:center;justify-content:space-between;
-  padding:6px 0;border-bottom:1px solid rgba(66,85,255,.1);font-size:13px}
-.wi-scheme-row:last-child{border-bottom:none}
-.wi-scheme-name{color:var(--ink);font-weight:500}
-.wi-scheme-status{font-size:12px;font-weight:600;padding:2px 10px;border-radius:var(--r-pill)}
-.wi-status-elig{background:var(--success-bg);color:var(--success)}
-.wi-status-cond{background:var(--warn-bg);color:var(--warn)}
-.wi-status-inelig{background:var(--canvas);color:var(--fog)}
-.wi-new-badge{font-size:10px;padding:1px 7px;background:linear-gradient(135deg,var(--iris),#7c3aed);
-  color:white;border-radius:var(--r-pill);margin-left:5px;vertical-align:middle}
+.all-schemes-table tr:last-child td{border-bottom:none}
+.all-schemes-table tr:hover td{background:#fafbff}
+.as-scheme-title{font-weight:700;color:var(--ink);font-size:14px;margin-bottom:2px}
+.as-scheme-sub{font-size:12px;color:var(--slate);font-family:'Noto Sans Devanagari',sans-serif;margin-bottom:6px}
+.as-scheme-desc{font-size:12.5px;color:var(--slate);line-height:1.5;max-width:440px}
+.as-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:175px}
 
 /* ════════════════════════════════════
    PAGE 7 — AI CHAT
@@ -595,8 +570,8 @@ select.form-ctrl{appearance:none;background-image:url("data:image/svg+xml,%3Csvg
 @media(max-width:1024px){
   .feature-grid{grid-template-columns:repeat(2,1fr)}
   .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .all-schemes-kpis{grid-template-columns:repeat(2,1fr)}
   .form-grid{grid-template-columns:repeat(2,1fr)}
-  .compare-layout{grid-template-columns:1fr}
   .chat-layout{grid-template-columns:1fr}
   .chat-sidebar{display:none}
 }
@@ -615,6 +590,7 @@ select.form-ctrl{appearance:none;background-image:url("data:image/svg+xml,%3Csvg
 @media(max-width:480px){
   .form-grid{grid-template-columns:1fr}
   .kpi-grid{grid-template-columns:1fr}
+  .all-schemes-kpis{grid-template-columns:1fr}
   .hero-cta{flex-direction:column;align-items:center}
   .hero-stats{flex-direction:column;gap:16px}
   .nav-right .status-badge{display:none}

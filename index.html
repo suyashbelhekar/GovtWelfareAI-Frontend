@@ -45,9 +45,9 @@
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span data-i="tabDocs">Documents</span>
       </button>
-      <button class="nav-tab" data-tab="compare">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span data-i="tabCompare">Compare</span>
+      <button class="nav-tab" data-tab="all-schemes">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span data-i="tabAllSchemes">All Schemes</span>
       </button>
       <button class="nav-tab" data-tab="chat">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -121,9 +121,9 @@
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span data-i="heroCta1">Find My Schemes — 2 Min Check</span>
           </button>
-          <button class="btn btn-secondary" style="border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.1)" onclick="switchTab('compare')">
-            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            <span data-i="heroCta2">What-If Simulator</span>
+          <button class="btn btn-secondary" style="border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.1)" onclick="switchTab('all-schemes')">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span data-i="heroCta2">All Schemes Overview</span>
           </button>
         </div>
       </div>
@@ -167,13 +167,13 @@
             <p data-i="f2Desc">See exactly which documents you have, which are missing, and get direct links to official Maha-E-Seva application forms.</p>
             <div class="feature-link"><span data-i="checkDocs">Check Documents</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </div>
-          <div class="feature-card" onclick="switchTab('compare')">
+          <div class="feature-card" onclick="switchTab('all-schemes')">
             <div class="feature-icon icon-amber">
-              <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
             </div>
-            <h3 data-i="f3Title">What-If Simulator</h3>
-            <p data-i="f3Desc">Interactively tweak income, age, category and see how eligibility changes in real time. Plan ahead for future scheme access.</p>
-            <div class="feature-link"><span data-i="simulate">Simulate</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <h3 data-i="f3Title">All Schemes Overview</h3>
+            <p data-i="f3Desc">Explore all 20 Maharashtra welfare schemes in one structured overview with categories, departments, levels, and official portals.</p>
+            <div class="feature-link"><span data-i="viewAllSchemes">View All Schemes</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </div>
           <div class="feature-card" onclick="switchTab('dashboard')">
             <div class="feature-icon icon-violet">
@@ -454,72 +454,81 @@
   </div>
 
   <!-- ════════════════════════════
-       TAB 5 — COMPARE + WHAT-IF
+       TAB 5 — ALL SCHEMES OVERVIEW
        ════════════════════════════ -->
-  <div class="tab-view" id="view-compare">
+  <div class="tab-view" id="view-all-schemes">
     <div class="container">
       <div class="page-header">
-        <h1 class="page-title" data-i="compareTitle">Scheme Comparison &amp; What-If Simulator</h1>
-        <p class="page-sub" data-i="compareSub">Compare up to 3 schemes side-by-side and simulate how changing your profile affects eligibility.</p>
+        <h1 class="page-title" data-i="allSchemesTitle">All Maharashtra Government Schemes</h1>
+        <p class="page-sub" data-i="allSchemesSub">Complete structured overview of all 20 official Maharashtra welfare schemes, departments, government levels, and direct portals.</p>
       </div>
-      <div class="compare-layout">
-        <!-- Comparison matrix -->
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-            <h2 style="font-size:16px;font-weight:700;color:var(--ink)" data-i="compareMatrix">Side-by-Side Comparison</h2>
-            <span style="font-size:12px;color:var(--slate)" id="compare-count-label" data-i="compareCount">0 of 3 schemes selected</span>
-          </div>
-          <div class="card" style="padding:0;overflow:hidden;margin-bottom:16px">
-            <div class="compare-table-wrap">
-              <table class="compare-table" id="compare-table">
-                <thead>
-                  <tr>
-                    <th data-i="compAttr">Attribute</th>
-                    <th id="comp-col-1">Scheme 1</th>
-                    <th id="comp-col-2">Scheme 2</th>
-                    <th id="comp-col-3">Scheme 3</th>
-                  </tr>
-                </thead>
-                <tbody id="compare-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-          <div style="margin-bottom:14px">
-            <div style="font-size:13px;font-weight:600;color:var(--slate);margin-bottom:8px" data-i="compareAdd">Add scheme to compare:</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap" id="compare-add-chips"></div>
-          </div>
+
+      <!-- Summary KPIs -->
+      <div class="all-schemes-kpis" id="all-schemes-kpis">
+        <div class="kpi-card k-blue">
+          <div class="kpi-label"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-i="asTotal">Total Schemes</span></div>
+          <div class="kpi-num" id="as-total-count">20</div>
+          <div class="kpi-trend" data-i="asTotalSub">Official Maharashtra schemes</div>
         </div>
+        <div class="kpi-card k-green">
+          <div class="kpi-label"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i="asActive">Active Schemes</span></div>
+          <div class="kpi-num" id="as-active-count">20</div>
+          <div class="kpi-trend" data-i="asActiveSub">Currently accepting applications</div>
+        </div>
+        <div class="kpi-card k-amber">
+          <div class="kpi-label"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><span data-i="asState">State Schemes</span></div>
+          <div class="kpi-num" id="as-state-count">—</div>
+          <div class="kpi-trend" data-i="asStateSub">Maharashtra State funded</div>
+        </div>
+        <div class="kpi-card k-violet">
+          <div class="kpi-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10"/></svg><span data-i="asCentral">Centrally Sponsored</span></div>
+          <div class="kpi-num" id="as-central-count">—</div>
+          <div class="kpi-trend" data-i="asCentralSub">Joint / Central assistance</div>
+        </div>
+      </div>
 
-        <!-- What-If Panel -->
-        <div class="whatif-panel">
-          <div class="whatif-title" data-i="wiTitle">What-If Simulator</div>
-          <div class="whatif-sub" data-i="wiSub">Adjust parameters and see eligibility change in real time.</div>
+      <!-- Toolbar: Search + Level + Category -->
+      <div class="all-schemes-toolbar">
+        <div class="search-wrap" style="flex:1;min-width:240px">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="all-schemes-search" placeholder="Filter by scheme name, ID (S001), department, or overview keyword...">
+        </div>
+        <div class="all-schemes-filters">
+          <select id="all-schemes-cat" class="form-ctrl" style="min-width:170px">
+            <option value="all">All Categories</option>
+            <option value="Education">Education</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Women">Women &amp; Child</option>
+            <option value="Senior">Senior &amp; Disability</option>
+            <option value="Housing">Housing &amp; Social</option>
+          </select>
+          <select id="all-schemes-level" class="form-ctrl" style="min-width:170px">
+            <option value="all">All Levels</option>
+            <option value="State">State</option>
+            <option value="Centrally Sponsored">Centrally Sponsored</option>
+          </select>
+        </div>
+      </div>
 
-          <div class="wi-param">
-            <div class="wi-param-label"><span data-i="wiIncome">Annual Income</span><span class="wi-param-val" id="wi-income-val">₹1,50,000</span></div>
-            <input type="range" class="range-ctrl" id="wi-income" min="0" max="1500000" step="10000" value="150000">
-          </div>
-          <div class="wi-param">
-            <div class="wi-param-label"><span data-i="wiAge">Age</span><span class="wi-param-val" id="wi-age-val">28 years</span></div>
-            <input type="range" class="range-ctrl" id="wi-age" min="1" max="90" step="1" value="28">
-          </div>
-          <div class="wi-param">
-            <div class="wi-param-label"><span data-i="wiLand">Farm Land</span><span class="wi-param-val" id="wi-land-val">0.0 Ha</span></div>
-            <input type="range" class="range-ctrl" id="wi-land" min="0" max="10" step="0.1" value="0">
-          </div>
+      <div class="results-cnt" id="all-schemes-count"></div>
 
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-            <label class="check-row"><input type="checkbox" id="wi-student" class="check-ctrl"><span class="check-label" data-i="wiStudent">Currently Student</span></label>
-            <label class="check-row"><input type="checkbox" id="wi-farmer" class="check-ctrl"><span class="check-label" data-i="wiFarmer">Registered Farmer</span></label>
-            <label class="check-row"><input type="checkbox" id="wi-dis" class="check-ctrl"><span class="check-label" data-i="wiDis">Disability (40%+)</span></label>
-          </div>
-
-          <div class="wi-result" id="wi-result">
-            <div class="wi-result-title" data-i="wiResultTitle">Live Eligibility Preview</div>
-            <div id="wi-result-list"></div>
-          </div>
-
-          <button class="btn btn-primary" style="width:100%;margin-top:14px;justify-content:center" id="btn-wi-apply" data-i="wiApply">Apply to Full Finder</button>
+      <!-- Overview Table -->
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="all-schemes-table-wrap">
+          <table class="all-schemes-table" id="all-schemes-table">
+            <thead>
+              <tr>
+                <th data-i="thId">ID</th>
+                <th data-i="thScheme">Scheme &amp; Overview</th>
+                <th data-i="thCategory">Category</th>
+                <th data-i="thDept">Department</th>
+                <th data-i="thLevel">Level</th>
+                <th data-i="thStatus">Status</th>
+                <th data-i="thActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="all-schemes-tbody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -700,7 +709,7 @@
   <button class="mn-btn" data-tab="finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Finder</button>
   <button class="mn-btn" data-tab="chat"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</button>
   <button class="mn-btn" data-tab="browse"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Browse</button>
-  <button class="mn-btn" data-tab="compare"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Compare</button>
+  <button class="mn-btn" data-tab="all-schemes"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>All Schemes</button>
 </nav>
 
 <script src="./app.js"></script>
