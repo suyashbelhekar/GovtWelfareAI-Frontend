@@ -1,4 +1,4 @@
-﻿/* MahaScheme AI — app.js  (Full 7-page controller) */
+/* MahaScheme AI — app.js  (Full 7-page controller) */
 'use strict';
 
 /* ═══════════════════════════════════════
@@ -7,17 +7,24 @@
 const T = {
   en:{
     tabOverview:'Overview',tabFinder:'Scheme Finder',tabDashboard:'Benefits',
-    tabDocs:'Documents',tabAllSchemes:'All Schemes',tabChat:'AI Assistant',tabBrowse:'Browse Schemes',
+    tabDocs:'Documents',tabChat:'AI Assistant',tabBrowse:'Browse Schemes',
     statDocs:'GR Docs Indexed',statSchemes:'Active Schemes',statMatch:'Deterministic Match',statBenefit:'Max Annual Benefit',
-    heroCta1:'Find My Schemes — 2 Min Check',heroCta2:'All Schemes Overview',
+    heroCta1:'Find My Schemes — 2 Min Check',heroCta2:'Browse All Schemes',
     featureTag:'Platform Features',featureTitle:'Everything You Need in One Place',
     featureSub:'From eligibility matching to document preparation — a complete welfare access platform.',
     f1Title:'Instant Eligibility Matcher',f1Desc:'Deterministic rule engine checks all 20 schemes simultaneously. See your match score, matched conditions, and GR citations.',
     f2Title:'Document Readiness Checker',f2Desc:'See exactly which documents you have, which are missing, and get links to official Maha-E-Seva application forms.',
-    f3Title:'All Schemes Overview',f3Desc:'Explore all 20 Maharashtra welfare schemes in one structured overview with categories, departments, levels, and official portals.',
+    f3Title:'Browse All Schemes',f3Desc:'Explore all 20 official Maharashtra welfare schemes by category, department, benefits, and direct portal links.',
     f4Title:'Personal Benefits Dashboard',f4Desc:'Track eligible schemes in a Kanban board. See total potential benefits and application steps.',
-    tryNow:'Try Now',checkDocs:'Check Documents',viewAllSchemes:'View All Schemes',viewDash:'View Dashboard',
+    tryNow:'Try Now',checkDocs:'Check Documents',viewAllSchemes:'Browse Schemes',viewDash:'View Dashboard',
+    govBadge:'Citizen Welfare Screening Portal · Govt. of Maharashtra',
+    govAssurance:'Deterministic GR Rule Engine · No Data Stored',
     finderTitle:'Scheme Eligibility Finder',finderSub:'Fill your profile once — instantly see all 20 schemes ranked by match score.',
+    secPersonal:'Personal & Social Profile',secHousehold:'Household Income, Ration & Assets',secDeclarations:'Domicile & Special Category Declarations',
+    hintAge:'Applicant age in completed years (1–110)',hintLand:'1 Hectare ≈ 2.47 Acres (enter 0 if none)',
+    chkDomSub:'Permanent resident of Maharashtra',chkDisSub:'Valid UDID / Medical Board certificate',
+    chkHosSub:'Residing in Govt. / aided hostel',chkLpgSub:'Registered Ujjwala / LPG beneficiary',
+    govDisclaimer:'Note: Screening is based on official Maharashtra Government Resolution (GR) criteria. Final approval is subject to document verification on official portals.',
     presetsLabel:'Quick Presets:',
     lblAge:'Age (Years)',lblGender:'Gender',lblCaste:'Social Category',
     lblIncome:'Annual Family Income (₹)',lblOcc:'Occupation',lblRation:'Ration Card',
@@ -37,12 +44,6 @@ const T = {
     docsTitle:'Document Readiness Checker',docsSub:'Select a scheme to see required documents and their status.',
     docsSelectLabel:'Select Scheme',docsReadiness:'Readiness Score',
     docsSelectHint:'Select a Scheme Above',docsSelectHintSub:'Choose a scheme to see its full document checklist.',
-    allSchemesTitle:'All Maharashtra Government Schemes',allSchemesSub:'Complete structured overview of all 20 official Maharashtra welfare schemes, departments, government levels, and direct portals.',
-    asTotal:'Total Schemes',asTotalSub:'Official Maharashtra schemes',
-    asActive:'Active Schemes',asActiveSub:'Currently accepting applications',
-    asState:'State Schemes',asStateSub:'Maharashtra State funded',
-    asCentral:'Centrally Sponsored',asCentralSub:'Joint / Central assistance',
-    thId:'ID',thScheme:'Scheme & Overview',thCategory:'Category',thDept:'Department',thLevel:'Level',thStatus:'Status',thActions:'Actions',
     suggestedQ:'Suggested Questions',chatInfo:'All answers grounded in 43 official Maharashtra PDFs & GRs. Zero hallucination.',
     chatTitle:'MahaScheme AI Assistant',chatSub:'Grounded in 20 official welfare schemes · 2,109 GR docs',
     clearChat:'Clear',sendBtn:'Send',
@@ -64,17 +65,24 @@ const T = {
   },
   mr:{
     tabOverview:'आढावा',tabFinder:'योजना शोधक',tabDashboard:'लाभ',
-    tabDocs:'कागदपत्रे',tabAllSchemes:'सर्व योजना आढावा',tabChat:'AI सहाय्यक',tabBrowse:'योजना पहा',
+    tabDocs:'कागदपत्रे',tabChat:'AI सहाय्यक',tabBrowse:'सर्व योजना',
     statDocs:'शासन निर्णय दस्तऐवज',statSchemes:'सक्रिय योजना',statMatch:'निश्चित जुळणी',statBenefit:'कमाल वार्षिक लाभ',
-    heroCta1:'माझ्या योजना शोधा — २ मिनिटे',heroCta2:'सर्व योजना आढावा',
+    heroCta1:'माझ्या योजना शोधा — २ मिनिटे',heroCta2:'सर्व योजना पहा',
     featureTag:'प्लॅटफॉर्म वैशिष्ट्ये',featureTitle:'एकाच ठिकाणी सर्व काही',
     featureSub:'पात्रता जुळणीपासून कागदपत्र तयारीपर्यंत — एक संपूर्ण कल्याण पोर्टल.',
     f1Title:'तत्काळ पात्रता जुळणी',f1Desc:'२० योजनांची एकत्र तपासणी. जुळणी गुण, अटी आणि शासन निर्णय उद्धरण पहा.',
     f2Title:'कागदपत्र तयारी तपासक',f2Desc:'कोणती कागदपत्रे आहेत, कोणती नाहीत ते पहा आणि अधिकृत फॉर्म मिळवा.',
-    f3Title:'सर्व योजनांचा आढावा',f3Desc:'सर्व २० महाराष्ट्र शासकीय योजना, विभाग, स्तर आणि अधिकृत पोर्टल एकाच ठिकाणी पहा.',
+    f3Title:'सर्व योजना पहा',f3Desc:'सर्व २० महाराष्ट्र शासकीय योजना, विभाग, लाभ आणि अधिकृत पोर्टल एकाच ठिकाणी पहा.',
     f4Title:'वैयक्तिक लाभ डॅशबोर्ड',f4Desc:'पात्र योजना ट्रॅक करा. एकूण संभाव्य लाभ व अर्ज टप्पे पहा.',
-    tryNow:'आत्ता करा',checkDocs:'कागदपत्रे तपासा',viewAllSchemes:'सर्व योजना पहा',viewDash:'डॅशबोर्ड पहा',
+    tryNow:'आत्ता करा',checkDocs:'कागदपत्रे तपासा',viewAllSchemes:'योजना पहा',viewDash:'डॅशबोर्ड पहा',
+    govBadge:'नागरिक कल्याण तपासणी पोर्टल · महाराष्ट्र शासन',
+    govAssurance:'शासन निर्णय आधारित नियम इंजिन · डेटा सुरक्षित',
     finderTitle:'योजना पात्रता शोधक',finderSub:'एकदा माहिती भरा — २० योजना जुळणी गुणांसह पहा.',
+    secPersonal:'वैयक्तिक व सामाजिक माहिती',secHousehold:'कौटुंबिक उत्पन्न, रेशन व मालमत्ता',secDeclarations:'अधिवास व विशेष प्रवर्ग घोषणा',
+    hintAge:'अर्जदाराचे पूर्ण वय (१ ते ११० वर्षे)',hintLand:'१ हेक्टर ≈ २.४७ एकर (नसल्यास ० भरा)',
+    chkDomSub:'महाराष्ट्र राज्याचे कायमचे रहिवासी',chkDisSub:'वैध UDID / वैद्यकीय मंडळ प्रमाणपत्र',
+    chkHosSub:'शासकीय / अनुदानित वसतिगृहात वास्तव्य',chkLpgSub:'नोंदणीकृत उज्ज्वला / LPG लाभार्थी',
+    govDisclaimer:'टीप: ही तपासणी अधिकृत महाराष्ट्र शासन निर्णयांवर (GR) आधारित आहे. अंतिम मंजुरी अधिकृत पोर्टलवरील कागदपत्र पडताळणीनंतर होईल.',
     presetsLabel:'जलद प्रोफाईल:',
     lblAge:'वय (वर्षे)',lblGender:'लिंग',lblCaste:'सामाजिक प्रवर्ग',
     lblIncome:'वार्षिक कौटुंबिक उत्पन्न (₹)',lblOcc:'व्यवसाय',lblRation:'रेशन कार्ड',
@@ -94,12 +102,6 @@ const T = {
     docsTitle:'कागदपत्र तयारी तपासक',docsSub:'आवश्यक कागदपत्रे व त्यांची स्थिती पाहण्यासाठी योजना निवडा.',
     docsSelectLabel:'योजना निवडा',docsReadiness:'तयारी गुण',
     docsSelectHint:'वरून योजना निवडा',docsSelectHintSub:'संपूर्ण कागदपत्र यादी पाहण्यासाठी योजना निवडा.',
-    allSchemesTitle:'सर्व महाराष्ट्र शासकीय योजना',allSchemesSub:'सर्व २० अधिकृत महाराष्ट्र कल्याणकारी योजना, विभाग, शासन स्तर आणि अधिकृत पोर्टलचा संपूर्ण आढावा.',
-    asTotal:'एकूण योजना',asTotalSub:'अधिकृत महाराष्ट्र योजना',
-    asActive:'सक्रिय योजना',asActiveSub:'सध्या अर्ज स्वीकारत आहेत',
-    asState:'राज्य योजना',asStateSub:'महाराष्ट्र राज्य पुरस्कृत',
-    asCentral:'केंद्र पुरस्कृत',asCentralSub:'संयुक्त / केंद्र सहाय्यित',
-    thId:'क्र.',thScheme:'योजना व आढावा',thCategory:'प्रवर्ग',thDept:'विभाग',thLevel:'स्तर',thStatus:'स्थिती',thActions:'कृती',
     suggestedQ:'सुचवलेले प्रश्न',chatInfo:'सर्व उत्तरे ४३ अधिकृत महाराष्ट्र PDFs आणि शासन निर्णयांवर आधारित.',
     chatTitle:'महा-योजना AI सहाय्यक',chatSub:'२० अधिकृत योजना · २,१०९ शासन निर्णय',
     clearChat:'साफ करा',sendBtn:'पाठवा',
@@ -160,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setupIncomeSlider();
   setupChat();
   setupCatalog();
-  setupAllSchemes();
   setupModal();
   setupDocChecker();
   animateStats();
@@ -195,7 +196,6 @@ function setupLang(){
     S.lang = S.lang==='en' ? 'mr' : 'en';
     applyLang();
     renderCatalog();
-    renderAllSchemes();
     if(S.lastResults) renderResults(S.lastResults);
   });
 }
@@ -614,96 +614,6 @@ function markDocReady(btn){
 }
 
 /* ═══════════════════════════════════════
-   ALL SCHEMES OVERVIEW
-   ═══════════════════════════════════════ */
-function setupAllSchemes(){
-  const inp = el('all-schemes-search');
-  const cat = el('all-schemes-cat');
-  const lvl = el('all-schemes-level');
-  if(inp) inp.addEventListener('input', renderAllSchemes);
-  if(cat) cat.addEventListener('change', renderAllSchemes);
-  if(lvl) lvl.addEventListener('change', renderAllSchemes);
-}
-
-function renderAllSchemes(){
-  const tbody = el('all-schemes-tbody');
-  if(!tbody) return;
-  const isMr = S.lang === 'mr';
-  const tr = t();
-
-  // Update KPI summary counts from full catalog
-  const total = S.schemes.length;
-  const activeCount = S.schemes.filter(s=>(s.status||'Active').toLowerCase()==='active').length;
-  const stateCount = S.schemes.filter(s=>(s.level||'').toLowerCase()==='state').length;
-  const centralCount = total - stateCount;
-  if(el('as-total-count')) el('as-total-count').textContent = total;
-  if(el('as-active-count')) el('as-active-count').textContent = activeCount;
-  if(el('as-state-count')) el('as-state-count').textContent = stateCount;
-  if(el('as-central-count')) el('as-central-count').textContent = centralCount;
-
-  const q = (el('all-schemes-search')?.value||'').trim().toLowerCase();
-  const catFilter = el('all-schemes-cat')?.value||'all';
-  const lvlFilter = el('all-schemes-level')?.value||'all';
-
-  const filtered = S.schemes.filter(s=>{
-    const matchQ = !q ||
-      (s.scheme_id||'').toLowerCase().includes(q) ||
-      (s.scheme_name_en||'').toLowerCase().includes(q) ||
-      (s.scheme_name_mr||'').toLowerCase().includes(q) ||
-      (s.department_en||'').toLowerCase().includes(q) ||
-      (s.department_mr||'').toLowerCase().includes(q) ||
-      (s.category||'').toLowerCase().includes(q) ||
-      (s.brief_description_en||'').toLowerCase().includes(q) ||
-      (s.brief_description_mr||'').toLowerCase().includes(q);
-    const matchCat = catFilter==='all' || (s.category||'').toLowerCase().includes(catFilter.toLowerCase());
-    const matchLvl = lvlFilter==='all' || (s.level||'').toLowerCase()===lvlFilter.toLowerCase();
-    return matchQ && matchCat && matchLvl;
-  });
-
-  const cnt = el('all-schemes-count');
-  if(cnt) cnt.textContent = `${tr.showing} ${filtered.length} ${tr.of} ${total} ${tr.schemes}`;
-
-  if(!filtered.length){
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--slate)">${tr.noSchemes}</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = filtered.map(s=>{
-    const name = isMr ? (s.scheme_name_mr || s.scheme_name_en) : s.scheme_name_en;
-    const subName = isMr ? s.scheme_name_en : (s.scheme_name_mr || '');
-    const desc = isMr ? (s.brief_description_mr || s.brief_description_en || '') : (s.brief_description_en || '');
-    const dept = isMr ? (s.department_mr || s.department_en || '—') : (s.department_en || '—');
-    const level = s.level || 'State';
-    const status = s.status || 'Active';
-    const portal = s.official_portal_url || '';
-
-    return `<tr>
-      <td><span class="badge badge-id">${esc(s.scheme_id)}</span></td>
-      <td>
-        <div class="as-scheme-title">${esc(name)}</div>
-        ${subName ? `<div class="as-scheme-sub">${esc(subName)}</div>` : ''}
-        <div class="as-scheme-desc">${esc(desc)}</div>
-      </td>
-      <td><span class="badge badge-cat">${esc(s.category||'—')}</span></td>
-      <td style="max-width:200px;color:var(--ink);font-weight:500">${esc(dept)}</td>
-      <td style="white-space:nowrap">${esc(level)}</td>
-      <td><span class="badge badge-elig">${esc(status)}</span></td>
-      <td>
-        <div class="as-actions">
-          <button class="btn-card btn-card-p" onclick="openModal('${esc(s.scheme_id)}','')">
-            ${isMr?'तपशील':'Details'}
-          </button>
-          <button class="btn-card btn-card-s" onclick="askAiAbout('${esc(s.scheme_id)}',${JSON.stringify(esc(name))})">
-            ${isMr?'AI':'Ask AI'}
-          </button>
-          ${portal ? `<a class="btn-card btn-card-g" href="${esc(portal)}" target="_blank" rel="noopener">${isMr?'पोर्टल':'Portal'}</a>` : ''}
-        </div>
-      </td>
-    </tr>`;
-  }).join('');
-}
-
-/* ═══════════════════════════════════════
    CHAT
    ═══════════════════════════════════════ */
 function setupChat(){
@@ -837,7 +747,6 @@ async function loadSchemes(){
     if(!res.ok) throw new Error();
     S.schemes = (await res.json()).schemes||[];
     renderCatalog();
-    renderAllSchemes();
     // Populate doc selector with all schemes
     const sel = el('doc-scheme-select');
     if(sel && S.schemes.length){

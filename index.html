@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -44,10 +44,6 @@
       <button class="nav-tab" data-tab="documents">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span data-i="tabDocs">Documents</span>
-      </button>
-      <button class="nav-tab" data-tab="all-schemes">
-        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span data-i="tabAllSchemes">All Schemes</span>
       </button>
       <button class="nav-tab" data-tab="chat">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -121,9 +117,9 @@
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span data-i="heroCta1">Find My Schemes — 2 Min Check</span>
           </button>
-          <button class="btn btn-secondary" style="border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.1)" onclick="switchTab('all-schemes')">
-            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-            <span data-i="heroCta2">All Schemes Overview</span>
+          <button class="btn btn-secondary" style="border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.1)" onclick="switchTab('browse')">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i="heroCta2">Browse All Schemes</span>
           </button>
         </div>
       </div>
@@ -167,13 +163,13 @@
             <p data-i="f2Desc">See exactly which documents you have, which are missing, and get direct links to official Maha-E-Seva application forms.</p>
             <div class="feature-link"><span data-i="checkDocs">Check Documents</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </div>
-          <div class="feature-card" onclick="switchTab('all-schemes')">
+          <div class="feature-card" onclick="switchTab('browse')">
             <div class="feature-icon icon-amber">
-              <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
-            <h3 data-i="f3Title">All Schemes Overview</h3>
-            <p data-i="f3Desc">Explore all 20 Maharashtra welfare schemes in one structured overview with categories, departments, levels, and official portals.</p>
-            <div class="feature-link"><span data-i="viewAllSchemes">View All Schemes</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <h3 data-i="f3Title">Browse All Schemes</h3>
+            <p data-i="f3Desc">Explore all 20 official Maharashtra welfare schemes by category, department, benefits, and direct portal links.</p>
+            <div class="feature-link"><span data-i="viewAllSchemes">Browse Schemes</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           </div>
           <div class="feature-card" onclick="switchTab('dashboard')">
             <div class="feature-icon icon-violet">
@@ -193,106 +189,177 @@
        ════════════════════════════ -->
   <div class="tab-view" id="view-finder">
     <div class="container">
-      <div class="page-header">
-        <h1 class="page-title" data-i="finderTitle">Scheme Eligibility Finder</h1>
-        <p class="page-sub" data-i="finderSub">Fill your profile once — instantly see all 20 schemes ranked by match score.</p>
+      <!-- Official Citizen Screening Header -->
+      <div class="gov-finder-banner">
+        <div class="gov-finder-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i="govBadge">Citizen Welfare Screening Portal · Govt. of Maharashtra</span>
+        </div>
+        <div class="gov-finder-head-row">
+          <div>
+            <h1 class="page-title" data-i="finderTitle">Scheme Eligibility Finder</h1>
+            <p class="page-sub" data-i="finderSub">Fill your profile once — instantly see all 20 schemes ranked by match score.</p>
+          </div>
+          <div class="gov-assurance-pill">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i="govAssurance">Deterministic GR Rule Engine · No Data Stored</span>
+          </div>
+        </div>
       </div>
 
       <!-- Presets -->
-      <div class="preset-row">
+      <div class="preset-bar">
         <span class="preset-label" data-i="presetsLabel">Quick Presets:</span>
-        <button class="preset-chip" data-preset="woman">👩 Rural Woman, 28y</button>
-        <button class="preset-chip" data-preset="sc_farmer">🌾 SC Farmer, 38y</button>
-        <button class="preset-chip" data-preset="obc_student">🎓 OBC Student, 20y</button>
-        <button class="preset-chip" data-preset="senior">👴 Senior, 68y</button>
-        <button class="preset-chip" data-preset="st_housing">🏡 ST Family, 35y</button>
+        <div class="preset-row" style="margin-bottom:0">
+          <button type="button" class="preset-chip" data-preset="woman">Rural Woman, 28y</button>
+          <button type="button" class="preset-chip" data-preset="sc_farmer">SC Farmer, 38y</button>
+          <button type="button" class="preset-chip" data-preset="obc_student">OBC Student, 20y</button>
+          <button type="button" class="preset-chip" data-preset="senior">Senior Citizen, 68y</button>
+          <button type="button" class="preset-chip" data-preset="st_housing">ST Family, 35y</button>
+        </div>
       </div>
 
-      <!-- Form card -->
-      <div class="card" style="margin-bottom:24px">
-        <form id="profile-form" novalidate>
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="form-label" data-i="lblAge">Age (Years)</label>
-              <input type="number" id="inp-age" class="form-ctrl" placeholder="e.g. 28" min="1" max="110">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblGender">Gender</label>
-              <select id="inp-gender" class="form-ctrl">
-                <option value="">Select Gender</option>
-                <option value="Female">Female (स्त्री)</option>
-                <option value="Male">Male (पुरुष)</option>
-                <option value="Transgender">Transgender</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblCaste">Social Category</label>
-              <select id="inp-caste" class="form-ctrl">
-                <option value="General">General / Open</option>
-                <option value="EWS">EWS</option>
-                <option value="SEBC">SEBC</option>
-                <option value="OBC">OBC</option>
-                <option value="VJNT">VJNT / Nomadic</option>
-                <option value="SBC">SBC</option>
-                <option value="SC">Scheduled Caste (SC)</option>
-                <option value="ST">Scheduled Tribe (ST)</option>
-                <option value="Dhangar">Dhangar (NT-C)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblIncome">Annual Family Income (₹)</label>
-              <input type="number" id="inp-income" class="form-ctrl" placeholder="e.g. 150000" min="0">
-              <input type="range" id="income-range" class="range-ctrl mt-8" min="0" max="1500000" step="10000" value="150000">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblOcc">Occupation</label>
-              <select id="inp-occ" class="form-ctrl">
-                <option value="General">General / Homemaker</option>
-                <option value="Farmer">Farmer (शेतकरी)</option>
-                <option value="Student">Student (विद्यार्थी)</option>
-                <option value="Senior Citizen">Senior Citizen</option>
-                <option value="Unemployed">Unemployed</option>
-                <option value="Salaried">Salaried</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblRation">Ration Card</label>
-              <select id="inp-ration" class="form-ctrl">
-                <option value="Orange">Orange (केशरी)</option>
-                <option value="Yellow">Yellow / BPL (पिवळे)</option>
-                <option value="White">White (शुभ्र)</option>
-                <option value="None">No Ration Card</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblLand">Agricultural Land (Ha)</label>
-              <input type="number" id="inp-land" class="form-ctrl" placeholder="0.0" min="0" step="0.1" value="0">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i="lblHousing">Housing Status</label>
-              <select id="inp-housing" class="form-ctrl">
-                <option value="Pucca">Own Pucca House</option>
-                <option value="Kutcha">Kutcha / Hut</option>
-                <option value="Houseless">Houseless</option>
-              </select>
-            </div>
-          </div>
+      <!-- Reconstructed Government-Style Form Card -->
+      <div class="gov-form-shell">
+        <form id="profile-form" aria-labelledby="finder-form-heading" novalidate>
+          <h2 id="finder-form-heading" class="sr-only">Citizen Eligibility Profile Form</h2>
 
-          <div class="form-checks-row">
-            <label class="check-row"><input type="checkbox" id="chk-dom" class="check-ctrl" checked><span class="check-label" data-i="chkDom">Maharashtra Domicile</span></label>
-            <label class="check-row"><input type="checkbox" id="chk-dis" class="check-ctrl"><span class="check-label" data-i="chkDis">Certified Disability (40%+)</span></label>
-            <label class="check-row"><input type="checkbox" id="chk-hos" class="check-ctrl"><span class="check-label" data-i="chkHos">Hostel Resident</span></label>
-            <label class="check-row"><input type="checkbox" id="chk-lpg" class="check-ctrl"><span class="check-label" data-i="chkLpg">LPG Connection (PMUY)</span></label>
-          </div>
+          <!-- Section 1: Personal & Social Profile -->
+          <fieldset class="gov-fieldset">
+            <legend class="gov-legend">
+              <span class="gov-step-num">1</span>
+              <span data-i="secPersonal">Personal &amp; Social Profile</span>
+            </legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="inp-age" data-i="lblAge">Age (Years)</label>
+                <input type="number" id="inp-age" name="age" class="form-ctrl" placeholder="e.g. 28" min="1" max="110" inputmode="numeric" aria-describedby="hint-age">
+                <span class="gov-field-hint" id="hint-age" data-i="hintAge">Applicant age in completed years (1–110)</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-gender" data-i="lblGender">Gender</label>
+                <select id="inp-gender" name="gender" class="form-ctrl">
+                  <option value="">Select Gender</option>
+                  <option value="Female">Female (स्त्री)</option>
+                  <option value="Male">Male (पुरुष)</option>
+                  <option value="Transgender">Transgender</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-caste" data-i="lblCaste">Social Category</label>
+                <select id="inp-caste" name="caste_category" class="form-ctrl">
+                  <option value="General">General / Open</option>
+                  <option value="EWS">EWS</option>
+                  <option value="SEBC">SEBC</option>
+                  <option value="OBC">OBC</option>
+                  <option value="VJNT">VJNT / Nomadic</option>
+                  <option value="SBC">SBC</option>
+                  <option value="SC">Scheduled Caste (SC)</option>
+                  <option value="ST">Scheduled Tribe (ST)</option>
+                  <option value="Dhangar">Dhangar (NT-C)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-occ" data-i="lblOcc">Occupation</label>
+                <select id="inp-occ" name="occupation" class="form-ctrl">
+                  <option value="General">General / Homemaker</option>
+                  <option value="Farmer">Farmer (शेतकरी)</option>
+                  <option value="Student">Student (विद्यार्थी)</option>
+                  <option value="Senior Citizen">Senior Citizen</option>
+                  <option value="Unemployed">Unemployed</option>
+                  <option value="Salaried">Salaried</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
 
-          <div class="form-actions-row">
-            <button type="submit" class="btn btn-primary" id="btn-find">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span id="btn-find-txt" data-i="btnFind">Check Eligibility — All 20 Schemes</span>
-            </button>
-            <button type="reset" class="btn btn-secondary" onclick="document.getElementById('results-area').style.display='none'">
-              <span data-i="btnReset">Reset</span>
-            </button>
+          <!-- Section 2: Income, Ration & Assets -->
+          <fieldset class="gov-fieldset">
+            <legend class="gov-legend">
+              <span class="gov-step-num">2</span>
+              <span data-i="secHousehold">Household Income, Ration &amp; Assets</span>
+            </legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="inp-income" data-i="lblIncome">Annual Family Income (₹)</label>
+                <input type="number" id="inp-income" name="annual_income" class="form-ctrl" placeholder="e.g. 150000" min="0" inputmode="numeric" aria-describedby="hint-income">
+                <input type="range" id="income-range" class="range-ctrl mt-8" min="0" max="1500000" step="10000" value="150000" aria-label="Annual Family Income Slider">
+                <div class="gov-range-scale"><span>₹0</span><span id="hint-income">₹15L+</span></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-ration" data-i="lblRation">Ration Card</label>
+                <select id="inp-ration" name="ration_card" class="form-ctrl">
+                  <option value="Orange">Orange (केशरी)</option>
+                  <option value="Yellow">Yellow / BPL (पिवळे)</option>
+                  <option value="White">White (शुभ्र)</option>
+                  <option value="None">No Ration Card</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-land" data-i="lblLand">Agricultural Land (Ha)</label>
+                <input type="number" id="inp-land" name="land_area_hectares" class="form-ctrl" placeholder="0.0" min="0" step="0.1" value="0" inputmode="decimal" aria-describedby="hint-land">
+                <span class="gov-field-hint" id="hint-land" data-i="hintLand">1 Hectare ≈ 2.47 Acres (enter 0 if none)</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-housing" data-i="lblHousing">Housing Status</label>
+                <select id="inp-housing" name="housing_status" class="form-ctrl">
+                  <option value="Pucca">Own Pucca House</option>
+                  <option value="Kutcha">Kutcha / Hut</option>
+                  <option value="Houseless">Houseless</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 3: Special Eligibility Declarations -->
+          <fieldset class="gov-fieldset" style="border-bottom:none;padding-bottom:0;margin-bottom:0">
+            <legend class="gov-legend">
+              <span class="gov-step-num">3</span>
+              <span data-i="secDeclarations">Domicile &amp; Special Category Declarations</span>
+            </legend>
+            <div class="gov-checks-grid">
+              <label class="gov-check-card" for="chk-dom">
+                <input type="checkbox" id="chk-dom" name="is_maharashtra_domicile" class="check-ctrl" checked>
+                <div>
+                  <span class="check-label" data-i="chkDom">Maharashtra Domicile</span>
+                  <small class="gov-check-sub" data-i="chkDomSub">Permanent resident of Maharashtra</small>
+                </div>
+              </label>
+              <label class="gov-check-card" for="chk-dis">
+                <input type="checkbox" id="chk-dis" name="has_disability" class="check-ctrl">
+                <div>
+                  <span class="check-label" data-i="chkDis">Certified Disability (40%+)</span>
+                  <small class="gov-check-sub" data-i="chkDisSub">Valid UDID / Medical Board certificate</small>
+                </div>
+              </label>
+              <label class="gov-check-card" for="chk-hos">
+                <input type="checkbox" id="chk-hos" name="is_hostel_resident" class="check-ctrl">
+                <div>
+                  <span class="check-label" data-i="chkHos">Hostel Resident</span>
+                  <small class="gov-check-sub" data-i="chkHosSub">Residing in Govt. / aided hostel</small>
+                </div>
+              </label>
+              <label class="gov-check-card" for="chk-lpg">
+                <input type="checkbox" id="chk-lpg" name="has_lpg_connection" class="check-ctrl">
+                <div>
+                  <span class="check-label" data-i="chkLpg">LPG Connection (PMUY)</span>
+                  <small class="gov-check-sub" data-i="chkLpgSub">Registered Ujjwala / LPG beneficiary</small>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="gov-form-footer">
+            <p class="gov-disclaimer" data-i="govDisclaimer">Note: Screening is based on official Maharashtra Government Resolution (GR) criteria. Final approval is subject to document verification on official portals.</p>
+            <div class="form-actions-row" style="padding-top:0">
+              <button type="submit" class="btn btn-primary" id="btn-find">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span id="btn-find-txt" data-i="btnFind">Check Eligibility — All 20 Schemes</span>
+              </button>
+              <button type="reset" class="btn btn-secondary" onclick="document.getElementById('results-area').style.display='none'">
+                <span data-i="btnReset">Reset</span>
+              </button>
+            </div>
           </div>
         </form>
       </div>
@@ -454,88 +521,7 @@
   </div>
 
   <!-- ════════════════════════════
-       TAB 5 — ALL SCHEMES OVERVIEW
-       ════════════════════════════ -->
-  <div class="tab-view" id="view-all-schemes">
-    <div class="container">
-      <div class="page-header">
-        <h1 class="page-title" data-i="allSchemesTitle">All Maharashtra Government Schemes</h1>
-        <p class="page-sub" data-i="allSchemesSub">Complete structured overview of all 20 official Maharashtra welfare schemes, departments, government levels, and direct portals.</p>
-      </div>
-
-      <!-- Summary KPIs -->
-      <div class="all-schemes-kpis" id="all-schemes-kpis">
-        <div class="kpi-card k-blue">
-          <div class="kpi-label"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-i="asTotal">Total Schemes</span></div>
-          <div class="kpi-num" id="as-total-count">20</div>
-          <div class="kpi-trend" data-i="asTotalSub">Official Maharashtra schemes</div>
-        </div>
-        <div class="kpi-card k-green">
-          <div class="kpi-label"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i="asActive">Active Schemes</span></div>
-          <div class="kpi-num" id="as-active-count">20</div>
-          <div class="kpi-trend" data-i="asActiveSub">Currently accepting applications</div>
-        </div>
-        <div class="kpi-card k-amber">
-          <div class="kpi-label"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><span data-i="asState">State Schemes</span></div>
-          <div class="kpi-num" id="as-state-count">—</div>
-          <div class="kpi-trend" data-i="asStateSub">Maharashtra State funded</div>
-        </div>
-        <div class="kpi-card k-violet">
-          <div class="kpi-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10"/></svg><span data-i="asCentral">Centrally Sponsored</span></div>
-          <div class="kpi-num" id="as-central-count">—</div>
-          <div class="kpi-trend" data-i="asCentralSub">Joint / Central assistance</div>
-        </div>
-      </div>
-
-      <!-- Toolbar: Search + Level + Category -->
-      <div class="all-schemes-toolbar">
-        <div class="search-wrap" style="flex:1;min-width:240px">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="all-schemes-search" placeholder="Filter by scheme name, ID (S001), department, or overview keyword...">
-        </div>
-        <div class="all-schemes-filters">
-          <select id="all-schemes-cat" class="form-ctrl" style="min-width:170px">
-            <option value="all">All Categories</option>
-            <option value="Education">Education</option>
-            <option value="Agriculture">Agriculture</option>
-            <option value="Women">Women &amp; Child</option>
-            <option value="Senior">Senior &amp; Disability</option>
-            <option value="Housing">Housing &amp; Social</option>
-          </select>
-          <select id="all-schemes-level" class="form-ctrl" style="min-width:170px">
-            <option value="all">All Levels</option>
-            <option value="State">State</option>
-            <option value="Centrally Sponsored">Centrally Sponsored</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="results-cnt" id="all-schemes-count"></div>
-
-      <!-- Overview Table -->
-      <div class="card" style="padding:0;overflow:hidden">
-        <div class="all-schemes-table-wrap">
-          <table class="all-schemes-table" id="all-schemes-table">
-            <thead>
-              <tr>
-                <th data-i="thId">ID</th>
-                <th data-i="thScheme">Scheme &amp; Overview</th>
-                <th data-i="thCategory">Category</th>
-                <th data-i="thDept">Department</th>
-                <th data-i="thLevel">Level</th>
-                <th data-i="thStatus">Status</th>
-                <th data-i="thActions">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="all-schemes-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ════════════════════════════
-       TAB 6 — AI CHAT
+       TAB 5 — AI CHAT
        ════════════════════════════ -->
   <div class="tab-view" id="view-chat">
     <div class="container">
@@ -709,7 +695,6 @@
   <button class="mn-btn" data-tab="finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Finder</button>
   <button class="mn-btn" data-tab="chat"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</button>
   <button class="mn-btn" data-tab="browse"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Browse</button>
-  <button class="mn-btn" data-tab="all-schemes"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>All Schemes</button>
 </nav>
 
 <script src="./app.js"></script>
