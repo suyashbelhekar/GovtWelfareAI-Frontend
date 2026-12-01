@@ -202,6 +202,7 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
    ═══════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   setupNav();
+  setupTheme();
   setupLang();
   setupForm();
   setupIncomeSlider();
@@ -231,6 +232,28 @@ function switchTab(name){
   document.querySelectorAll('.nav-tab, .mn-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
   document.querySelectorAll('.tab-view').forEach(v=>v.classList.toggle('active', v.id==='view-'+name));
   window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function setupTheme(){
+  const btn = el('theme-btn');
+  if(!btn) return;
+  const getEffective = () => {
+    const d = document.documentElement.dataset.theme;
+    if(d === 'dark' || d === 'light') return d;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+  const syncBtn = () => {
+    btn.setAttribute('aria-pressed', String(getEffective() === 'dark'));
+  };
+  syncBtn();
+  btn.addEventListener('click', () => {
+    const next = getEffective() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('mahascheme_theme', next);
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if(meta) meta.content = next;
+    syncBtn();
+  });
 }
 
 function openCategoryBrowse(cat){
