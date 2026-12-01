@@ -25,6 +25,24 @@ const T = {
     chkDomSub:'Permanent resident of Maharashtra',chkDisSub:'Valid UDID / Medical Board certificate',
     chkHosSub:'Residing in Govt. / aided hostel',chkLpgSub:'Registered Ujjwala / LPG beneficiary',
     govDisclaimer:'Note: Screening is based on official Maharashtra Government Resolution (GR) criteria. Final approval is subject to document verification on official portals.',
+    catSecTag:'Welfare Sectors',catSecTitle:'Explore Schemes by Category',
+    catSecSub:'Comprehensive Maharashtra Government welfare programs across education, agriculture, women empowerment, senior care, and housing.',
+    cat4Schemes:'4 Schemes',
+    cat1Tag:'Education',cat1Title:'Education & Scholarships',
+    cat1Desc:'Tuition fee waivers, hostel maintenance allowances, and post-matric scholarships for EBC, SC, VJNT, SBC, and girl students pursuing higher or school education.',
+    cat1Btn:'Explore Education Schemes →',
+    cat2Tag:'Agriculture',cat2Title:'Agriculture & Farmer Welfare',
+    cat2Desc:'Direct annual income support, irrigation well & pump subsidies for SC/ST farmers, and accident insurance protection for Maharashtra cultivators.',
+    cat2Btn:'Explore Agriculture Schemes →',
+    cat3Tag:'Women & Child',cat3Title:'Women & Child Empowerment',
+    cat3Desc:'Monthly financial independence grants, girl child savings bonds, free LPG cylinder refills, and mass marriage financial support for families.',
+    cat3Btn:'Explore Women Schemes →',
+    cat4Tag:'Senior & Divyang',cat4Title:'Senior Citizens & Divyang',
+    cat4Desc:'Monthly social security pensions, assistive medical & mobility device grants, and higher education scholarships for persons with disabilities.',
+    cat4Btn:'Explore Senior & Divyang →',
+    cat5Tag:'Housing',cat5Title:'Housing & Social Welfare',
+    cat5Desc:'Financial grants for constructing permanent pucca houses for houseless and kutcha-house families across SC, ST, OBC, and Dhangar communities.',
+    cat5Btn:'Explore Housing Schemes →',
     presetsLabel:'Quick Presets:',
     lblAge:'Age (Years)',lblGender:'Gender',lblCaste:'Social Category',
     lblIncome:'Annual Family Income (₹)',lblOcc:'Occupation',lblRation:'Ration Card',
@@ -83,6 +101,24 @@ const T = {
     chkDomSub:'महाराष्ट्र राज्याचे कायमचे रहिवासी',chkDisSub:'वैध UDID / वैद्यकीय मंडळ प्रमाणपत्र',
     chkHosSub:'शासकीय / अनुदानित वसतिगृहात वास्तव्य',chkLpgSub:'नोंदणीकृत उज्ज्वला / LPG लाभार्थी',
     govDisclaimer:'टीप: ही तपासणी अधिकृत महाराष्ट्र शासन निर्णयांवर (GR) आधारित आहे. अंतिम मंजुरी अधिकृत पोर्टलवरील कागदपत्र पडताळणीनंतर होईल.',
+    catSecTag:'कल्याणकारी क्षेत्रे',catSecTitle:'प्रवर्गानुसार योजना पहा',
+    catSecSub:'शिक्षण, कृषी, महिला सशक्तीकरण, ज्येष्ठ नागरिक सेवा आणि गृहनिर्माण या क्षेत्रांतील महाराष्ट्र शासनाच्या प्रमुख योजना.',
+    cat4Schemes:'४ योजना',
+    cat1Tag:'शिक्षण',cat1Title:'शिक्षण व शिष्यवृत्ती',
+    cat1Desc:'EBC, SC, VJNT, SBC आणि विद्यार्थिनींसाठी शिक्षण शुल्क सवलत, वसतिगृह निर्वाह भत्ता आणि मॅट्रिकोत्तर शिष्यवृत्ती.',
+    cat1Btn:'शिक्षण योजना पहा →',
+    cat2Tag:'कृषी',cat2Title:'शेती व शेतकरी कल्याण',
+    cat2Desc:'थेट वार्षिक आर्थिक मदत, अनुसूचित जाती/जमाती शेतकऱ्यांसाठी सिंचन विहीर व पंप अनुदान आणि अपघात विमा संरक्षण.',
+    cat2Btn:'शेती योजना पहा →',
+    cat3Tag:'महिला व बाल',cat3Title:'महिला व बाल सशक्तीकरण',
+    cat3Desc:'मासिक आर्थिक स्वावलंबन मदत, मुलींसाठी बचत बॉण्ड, मोफत गॅस सिलिंडर आणि सामूहिक विवाह आर्थिक सहाय्य.',
+    cat3Btn:'महिला योजना पहा →',
+    cat4Tag:'वृद्ध व दिव्यांग',cat4Title:'ज्येष्ठ नागरिक व दिव्यांग',
+    cat4Desc:'मासिक सामाजिक सुरक्षा निवृत्तीवेतन, सहाय्यक उपकरण मदत आणि दिव्यांग विद्यार्थ्यांसाठी उच्च शिक्षण शिष्यवृत्ती.',
+    cat4Btn:'वृद्ध व दिव्यांग योजना →',
+    cat5Tag:'गृहनिर्माण',cat5Title:'गृहनिर्माण व समाज कल्याण',
+    cat5Desc:'SC, ST, OBC आणि धनगर प्रवर्गातील घरकुल व कच्च्या घरातील कुटुंबांसाठी पक्के घर बांधकामासाठी आर्थिक अनुदान.',
+    cat5Btn:'गृहनिर्माण योजना पहा →',
     presetsLabel:'जलद प्रोफाईल:',
     lblAge:'वय (वर्षे)',lblGender:'लिंग',lblCaste:'सामाजिक प्रवर्ग',
     lblIncome:'वार्षिक कौटुंबिक उत्पन्न (₹)',lblOcc:'व्यवसाय',lblRation:'रेशन कार्ड',
@@ -185,6 +221,14 @@ function switchTab(name){
   document.querySelectorAll('.nav-tab, .mn-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
   document.querySelectorAll('.tab-view').forEach(v=>v.classList.toggle('active', v.id==='view-'+name));
   window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openCategoryBrowse(cat){
+  switchTab('browse');
+  document.querySelectorAll('.fchip').forEach(x=>{
+    x.classList.toggle('active', x.dataset.cat===cat);
+  });
+  renderCatalog();
 }
 
 /* ═══════════════════════════════════════
