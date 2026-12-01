@@ -157,7 +157,6 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 document.addEventListener('DOMContentLoaded', () => {
   setupNav();
   setupLang();
-  setupPresets();
   setupForm();
   setupIncomeSlider();
   setupChat();
