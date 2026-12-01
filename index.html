@@ -74,47 +74,44 @@
 
     <!-- Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1 class="hero-title" id="hero-title">
-            Discover &amp; Unlock Every<br><span>Government Scheme</span><br>You Qualify For
-          </h1>
+      <div class="hero-bg-shapes">
+        <div class="hero-shape"></div>
+        <div class="hero-shape"></div>
+        <div class="hero-shape"></div>
+      </div>
+      <div class="container hero-content">
+        <h1 class="hero-title" id="hero-title">
+          Discover &amp; Unlock Every<br><span>Government Scheme</span><br>You Qualify For
+        </h1>
 
-          <div class="hero-cta">
-            <button class="btn btn-primary" onclick="switchTab('finder')">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span data-i="heroCta1">Find My Schemes — 2 Min Check</span>
-            </button>
-            <button class="btn btn-secondary hero-btn-sec" onclick="switchTab('browse')">
-              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              <span data-i="heroCta2">Browse All Schemes</span>
-            </button>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num"><span class="stat-num-anim" data-target="2109" data-suffix="">0</span></div>
+            <div class="stat-label" data-i="statDocs">GR Docs Indexed</div>
           </div>
-
-          <div class="hero-stats">
-            <div class="stat-item">
-              <div class="stat-num"><span class="stat-num-anim" data-target="2109" data-suffix="">0</span></div>
-              <div class="stat-label" data-i="statDocs">GR Docs Indexed</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num"><span class="stat-num-anim" data-target="20" data-suffix="">0</span></div>
-              <div class="stat-label" data-i="statSchemes">Active Schemes</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num"><span class="stat-num-anim" data-target="100" data-suffix="%">0</span></div>
-              <div class="stat-label" data-i="statMatch">Deterministic Match</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">₹<span class="stat-num-anim" data-target="48000" data-suffix="">0</span></div>
-              <div class="stat-label" data-i="statBenefit">Max Annual Benefit</div>
-            </div>
+          <div class="stat-item">
+            <div class="stat-num"><span class="stat-num-anim" data-target="20" data-suffix="">0</span></div>
+            <div class="stat-label" data-i="statSchemes">Active Schemes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span class="stat-num-anim" data-target="100" data-suffix="%">0</span></div>
+            <div class="stat-label" data-i="statMatch">Deterministic Match</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">₹<span class="stat-num-anim" data-target="48000" data-suffix="">0</span></div>
+            <div class="stat-label" data-i="statBenefit">Max Annual Benefit</div>
           </div>
         </div>
 
-        <div class="hero-media">
-          <div class="hero-photo-frame">
-            <img src="./assets/images/hero-welfare-bg.jpg" alt="Maharashtra citizens benefiting from government welfare schemes" width="800" height="520">
-          </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="switchTab('finder')">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span data-i="heroCta1">Find My Schemes — 2 Min Check</span>
+          </button>
+          <button class="btn btn-secondary" style="border-color:rgba(255,255,255,.4);color:white;background:rgba(255,255,255,.1)" onclick="switchTab('browse')">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i="heroCta2">Browse All Schemes</span>
+          </button>
         </div>
       </div>
     </section>
