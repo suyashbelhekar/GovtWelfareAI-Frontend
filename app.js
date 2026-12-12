@@ -720,7 +720,7 @@ function setupChat(){
       }
     }, 6000);
     const ctrl = new AbortController();
-    const abortTimer = setTimeout(()=>ctrl.abort(), 55000);
+    const abortTimer = setTimeout(()=>ctrl.abort(), 90000);
     try {
       const res = await fetch(`${API_BASE}/ask`,{method:'POST',headers:{'Content-Type':'application/json'},
         signal: ctrl.signal,
