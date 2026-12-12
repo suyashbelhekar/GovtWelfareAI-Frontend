@@ -712,9 +712,20 @@ function setupChat(){
     inp.value='';
     appendUserMsg(q);
     const tid = appendTyping();
+    const wakeTimer = setTimeout(()=>{
+      const tEl = el(tid);
+      if(tEl){
+        const b = tEl.querySelector('.typing-ind');
+        if(b) b.innerHTML = `<span class="ty-dot"></span><span class="ty-dot"></span><span class="ty-dot"></span><span style="font-size:12px;color:var(--slate);margin-left:8px">${S.lang==='mr'?'सर्व्हर सुरू होत आहे, कृपया प्रतीक्षा करा...':'Waking up AI server, please wait...'}</span>`;
+      }
+    }, 6000);
+    const ctrl = new AbortController();
+    const abortTimer = setTimeout(()=>ctrl.abort(), 55000);
     try {
       const res = await fetch(`${API_BASE}/ask`,{method:'POST',headers:{'Content-Type':'application/json'},
+        signal: ctrl.signal,
         body:JSON.stringify({question:q,top_k:5,chat_history:S.chatHistory.slice(-6)})});
+      clearTimeout(wakeTimer); clearTimeout(abortTimer);
       if(!res.ok) throw new Error('HTTP '+res.status);
       const data = await res.json();
       removeTyping(tid);
@@ -723,7 +734,10 @@ function setupChat(){
       if(S.chatHistory.length>20) S.chatHistory=S.chatHistory.slice(-16);
       if(data.answer?.startsWith('\u26a0\ufe0f')) el('status-dot')?.classList.add('error');
       else el('status-dot')?.classList.remove('error');
-    } catch(e){ removeTyping(tid); appendErrMsg(); }
+    } catch(e){
+      clearTimeout(wakeTimer); clearTimeout(abortTimer);
+      removeTyping(tid); appendErrMsg();
+    }
   });
 }
 
